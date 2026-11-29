@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNION OF DISTRICTS // ЦЕНТРАЛЬНЫЙ АРХИВ L.a.S [ОМЕГА]</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        :root {
+            --bg-void: #050608;
+            --bg-panel: #0c0f15;
+            --bg-card: #11151f;
+            --border: #1e2536;
+            --text: #e2e8f0;
+            --dim: #64748b;
+            --red: #ff1e42;
+            --red-glow: rgba(255, 30, 66, 0.35);
+            --cyan: #00f0ff;
+            --cyan-glow: rgba(0, 240, 255, 0.25);
+            --amber: #ffb703;
+            --green: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.08) 0%, transparent 55%),
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%);
+            background-size: 100% 100%, 100% 3px;
+        }
+
+        /* ВЕРХНЯЯ ПАНЕЛЬ */
+        .top-bar {
+            background: rgba(9, 11, 16, 0.95);
+            border-bottom: 1px solid var(--red);
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px var(--red-glow));
+        }
+
+        .site-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 2px 0 var(--red), -1px 0 var(--cyan);
+        }
+
+        .site-sub {
+            font-size: 0.72rem;
+            color: var(--dim);
+            letter-spacing: 1px;
+        }
+
+        .access-badge {
+            border: 1px solid var(--red);
+            background: rgba(255, 30, 66, 0.12);
+            color: var(--red);
+            padding: 5px 14px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        /* КОНТЕЙНЕР */
+        .container {
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 35px 25px;
+            flex: 1;
+        }
+
+        /* ПРИВЕТСТВЕННЫЙ БАННЕР ТЕРМИНАЛА */
+        .hero-terminal {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--red);
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-watermark {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 180px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .hero-terminal h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 1.5px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .hero-terminal p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            max-width: 820px;
+            line-height: 1.6;
+        }
+
+        /* ФИЛЬТРЫ */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--dim);
+            padding: 9px 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--cyan);
+            color: #fff;
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        /* СЕТКА КАРТОЧЕК */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 22px;
+        }
+
+        .dossier-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+            position: relative;
+            transition: all 0.25s ease;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+        }
+
+        .dossier-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .dossier-card.interactive-highlight {
+            border-color: rgba(255, 30, 66, 0.5);
+        }
+
+        .dossier-card.interactive-highlight:hover {
+            border-color: var(--red);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px var(--red-glow);
+        }
+
+        .card-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 0.72rem;
+        }
+
+        .faction-tag {
+            color: var(--cyan);
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .status-pill {
+            padding: 2px 8px;
+            font-weight: bold;
+            font-size: 0.68rem;
+            border: 1px solid;
+        }
+
+        .status-dead { color: var(--red); border-color: var(--red); background: rgba(255, 30, 66, 0.1); }
+        .status-alive { color: var(--green); border-color: var(--green); background: rgba(16, 185, 129, 0.1); }
+        .status-lore { color: var(--amber); border-color: var(--amber); background: rgba(255, 183, 3, 0.1); }
+
+        .card-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.45rem;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .card-alias {
+            font-size: 0.78rem;
+            color: var(--amber);
+            margin-bottom: 14px;
+        }
+
+        .card-desc {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-specs {
+            border-top: 1px solid #1c2333;
+            padding-top: 12px;
+            margin-bottom: 20px;
+            font-size: 0.75rem;
+            color: var(--dim);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-specs span strong { color: #cbd5e1; }
+
+        .open-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .open-btn:hover {
+            background: var(--cyan);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .open-btn.red-btn {
+            background: rgba(255, 30, 66, 0.12);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .open-btn.red-btn:hover {
+            background: var(--red);
+            color: #fff;
+        }
+        /* МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА PDF ПРЯМО В ХАБЕ */
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 4, 7, 0.92);
+            z-index: 1000;
+            flex-direction: column;
+            backdrop-filter: blur(6px);
+        }
+
+        .pdf-modal.open { display: flex; }
+
+        .pdf-modal-bar {
+            background: #0c1018;
+            border-bottom: 1px solid var(--cyan);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pdf-modal-title {
+            color: var(--cyan);
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .pdf-close-btn {
+            background: rgba(255, 30, 66, 0.15);
+            border: 1px solid var(--red);
+            color: var(--red);
+            padding: 6px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .pdf-close-btn:hover { background: var(--red); color: #fff; }
+
+        .pdf-viewer-frame {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: #080a0f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: var(--dim);
+            background: #07090d;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo-area">
+            <img src="LAS.png" alt="L.a.S" class="logo-img" onerror="this.style.display='none'">
+            <div>
+                <div class="site-title">ЦЕНТРАЛЬНЫЙ АРХИВ // L.a.S &amp; ССР</div>
+                <div class="site-sub">ЕДИНЫЙ РЕЕСТР ЛИЧНЫХ ДЕЛ, ИНЦИДЕНТОВ АЭС «МЕНРОНДИЯ» И СТАНЦИИ QIllu</div>
+            </div>
+        </div>
+        <div class="access-badge">ДОПУСК: УРОВЕНЬ «ОМЕГА»</div>
+    </header>
+
+    <div class="container">
+        <div class="hero-terminal">
+            <img src="LAS.png" alt="" class="hero-watermark" onerror="this.style.display='none'">
+            <h2>БАЗА ДАННЫХ ИНЦИДЕНТОВ И ОПЕРАТИВНИКОВ</h2>
+            <p>
+                Архив содержит полные биографии ключевых фигурантов катастрофы на АЭС «Менрондия-1», утечки штамма АА-50, 
+                операций ЧВК «Atlantis», подразделения S.H.F. и карательных групп «L.a.S». Выберите файл для изучения.
+            </p>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterCards('all', this)">[ ВСЕ ФАЙЛЫ (18) ]</button>
+            <button class="filter-btn" onclick="filterCards('character', this)">[ ЛИЧНЫЕ ДЕЛА / КВЕНТЫ ]</button>
+            <button class="filter-btn" onclick="filterCards('lore', this)">[ СЕКРЕТНЫЕ АРХИВЫ И ЛОР ]</button>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+
+            <!-- КАРТОЧКА 1: КЕДР (ИНТЕРАКТИВНЫЙ ПРОЕКТ) -->
+            <div class="dossier-card interactive-highlight" data-category="character">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ЧВК «L.a.S» // ИНТЕРАКТИВ</span>
+                        <span class="status-pill status-dead">🔒 ЗАСЕКРЕЧЕНО</span>
+                    </div>
+                    <div class="card-title">ОПЕРАТИВНИК «КЕДР»</div>
+                    <div class="card-alias">Дезертир • Спин-офф: Поверхность Менрондии</div>
+                    <p class="card-desc">
+                        Боец ликвидационного отряда L.a.S, брошенный под завалами после активации «Кода Магнум». 
+                        Выжил со сгоревшим HUD-окуляром, вскрыл след ЧВК «Atlantis» и патогена АА-50, но был выслежен своими у спуска в подземку.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Интерактивный комикс + Озвучка (7 глав)</span>
+                        <span><strong>Доступ:</strong> Требуется код дешифровки</span>
+                    </div>
+                    <button class="open-btn red-btn" onclick="openKedrLock()">🔒 ВВЕСТИ КОД ДОСТУПА</button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 2: КАЙДЕН ХАРРИНГТОН -->
+            <div class="dossier-card" data-category="character">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">S.H.F. (ОРИОН) → СТАНЦИЯ QIllu</span>
+                        <span class="status-pill status-alive">АКТИВЕН // РОЗЫСК</span>
+                    </div>
+                    <div class="card-title">КАЙДЕН ХАРРИНГТОН</div>
+                    <div class="card-alias">Зам. главы «Ориона» • Научный руководитель QIllu</div>
+                    <p class="card-desc">
+                        Гениальный биоинженер и робототехник. Создатель смертельного штамма АА-50 («Запертое сознание»), 
+                        ПСИ-планшетов и плазменных когтей «Игнис». После нейро-блокировки S.H.F. улетел на станцию QIllu с синдромом Капгра и паракузией.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Иллюстрированное досье (32 стр.)</span>
+                        <span><strong>Особенность:</strong> Чертежи «Игнис», отчеты по образцам АА-50</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ЛИЧНОЕ ДЕЛО: КАЙДЕН ХАРРИНГТОН (S.H.F. / QIllu)', 'files/kaiden.pdf')">
+                        📄 ОТКРЫТЬ ЛИЧНОЕ ДЕЛО
+                    </button>
+                </div>
+            </div>
+            <!-- КАРТОЧКА 3: СЕРГЕЙ ДОЛОРОФФ -->
+            <div class="dossier-card" data-category="character">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">PMC «ATLANTIS» → СТАНЦИЯ QIllu</span>
+                        <span class="status-pill status-alive">АКТИВЕН // ОСОБО ОПАСЕН</span>
+                    </div>
+                    <div class="card-title">СЕРГЕЙ ДОЛОРОФФ</div>
+                    <div class="card-alias">Сотрудник №231 «Трой» • Глава СБ станции QIllu</div>
+                    <p class="card-desc">
+                        Ветеран адской зачистки Второго сектора АЭС Менрондии. Завладел чертежами «Игниса», 
+                        в одиночку уничтожил отряд Россландии в экзоскелете «Молох» с белыми титановыми когтями. Страдает амнезией, ПТСР и садизмом.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Полное досье и протоколы ТОС (42 стр.)</span>
+                        <span><strong>Особенность:</strong> Инспекция брони, допросы, награды</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ЛИЧНОЕ ДЕЛО №231: СЕРГЕЙ ДОЛОРОФФ (ATLANTIS / QIllu)', 'files/doloroff.pdf')">
+                        📄 ОТКРЫТЬ ЛИЧНОЕ ДЕЛО
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 4: АРХИВ ЧВК «ЛаС» -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">СОВЕТ БЕЗОПАСНОСТИ ССР // ОМЕГА</span>
+                        <span class="status-pill status-lore">СЕКРЕТНЫЙ АРХИВ</span>
+                    </div>
+                    <div class="card-title">ДОСЬЕ ЧВК «L.a.S» И КОД МАГНУМ</div>
+                    <div class="card-alias">Liquidation and Security Hypomnesiacs</div>
+                    <p class="card-desc">
+                        Боевое распоряжение № 30-09/МР об уничтожении АЭС «Менрондия-1», протокол стирания памяти (Hypomnesia), 
+                        сводки зачистки и список четырех выживших свидетелей (Спайдер, Фишер, Харрингтон, Долорофф).
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Официальные директивы ССР (11 стр.)</span>
+                        <span><strong>Внутри:</strong> Приказ № 408-ОБ на розыск дезертира «Кедра»</span>
+                    </div>
+<a href="files/las/index.html" class="open-btn">
+    📂 ОТКРЫТЬ АРХИВ ДИРЕКТИВ
+</a>
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 5: МИРОВОЙ ЛОР И РЕГИОНЫ -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ГЕОПОЛИТИКА // ВОЕННЫЕ СТРУКТУРЫ</span>
+                        <span class="status-pill status-lore">ЭНЦИКЛОПЕДИЯ</span>
+                    </div>
+                    <div class="card-title">СВОД ИНФОРМАЦИИ: РЕГИОНЫ И ЧВК</div>
+                    <div class="card-alias">Менрондия • Россландия • Айрландия • RAID • S.H.F.</div>
+                    <p class="card-desc">
+                        Полная история конфликта вокруг АЭС 2030 года, устройство армий MGF и RIF, история создания 
+                        PMC «Atlantis», теневой корпорации S.H.F. и отряда RAID Командира.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Сводный справочник вселенной (8 стр.)</span>
+                        <span><strong>Статус:</strong> Базовый канон для всех спин-оффов</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('СВОД ИНФОРМАЦИИ: РЕГИОНЫ И ВОЕННЫЕ СТРУКТУРЫ', 'files/world_lore.pdf')">
+                        🌍 ОТКРЫТЬ СПРАВОЧНИК МИРА
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 6: КРИСТОФЕР "СПАЙДЕР" БОРИСОВ -->
+            <div class="dossier-card interactive-highlight" data-category="character">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">RIF / RAID // ИНТЕРАКТИВ</span>
+                        <span class="status-pill status-alive">ЖИВ // ДЕМОБИЛИЗОВАН</span>
+                    </div>
+                    <div class="card-title">КРИСТОФЕР «СПАЙДЕР» БОРИСОВ</div>
+                    <div class="card-alias">Разведчик Сектора-02 • Механик армии Россландии</div>
+                    <p class="card-desc">
+                        Шестнадцатилетний разведчик RAID с прибором оптической невидимости, прошедший ад Сектора-02, 
+                        сделку между S.H.F. и «Атлантисом» и схватку с обезумевшим Долороффом ради спасения агента Карлоса Фишера.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Интерактивная история (40 стр.)</span>
+                        <span><strong>Связи:</strong> Карлос Фишер (SHF-0419-K), Долорофф, Харрингтон</span>
+                    </div>
+                    <a href="files/raid/index.html" class="open-btn red-btn">▶ ОТКРЫТЬ ЛИЧНОЕ ДЕЛО</a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 7: ДОКУМЕНТАЦИЯ ПО ВИРУСУ АА-50 -->
+            <div class="dossier-card interactive-highlight" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ПРОТОКОЛ АА-50 // СОВЕРШЕННО СЕКРЕТНО</span>
+                        <span class="status-pill status-dead">БИО-УГРОЗА</span>
+                    </div>
+                    <div class="card-title">МОРФОЛОГИЯ ШТАММА АА-50</div>
+                    <div class="card-alias">Феномен «Запертого сознания» • Реестр мутаций</div>
+                    <p class="card-desc">
+                        Сводный оперативно-тактический отчет по вирусу АА-50: механизм блокировки синапсов, 
+                        контролируемые CI-субъекты и досье высших мутантов (Гилберт, Капитан, Михаил).
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Секретный отчет НИИ и СБ (9 стр.)</span>
+                        <span><strong>Допуск:</strong> Директива для штурмовых групп 2-й волны</span>
+                    </div>
+                    <button class="open-btn red-btn" onclick="openPdfModal('ПРОТОКОЛ АА-50 // МОРФОЛОГИЯ И РЕЕСТР БИОУГРОЗ', 'files/aa50.pdf')">
+                        ☣ ОТКРЫТЬ ОТЧЕТ ПО ВИРУСУ
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 8: УВЕДОМЛЕНИЕ ДЛЯ ПЕРСОНАЛА MGF -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ЧВК «L.a.S» // РЕЖИМНЫЙ ОБЪЕКТ</span>
+                        <span class="status-pill status-lore">ДИРЕКТИВА КПП</span>
+                    </div>
+                    <div class="card-title">УВЕДОМЛЕНИЕ ДЛЯ ПЕРСОНАЛА MGF</div>
+                    <div class="card-alias">Контрольно-пропускной режим • Изоляция RIF</div>
+                    <p class="card-desc">
+                        Строгий приказ командования для дежурных на КПП: категорически запретить допуск бойцов RIF 
+                        в периметр объекта, несмотря на их попытки продвигать свой канал на WorldVIEW.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Внутреннее предписание (1 стр.)</span>
+                        <span><strong>Статус:</strong> Вход разрешен только сотрудникам MGF</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('УВЕДОМЛЕНИЕ ДЛЯ КПП // ПЕРСОНАЛ MGF', 'files/MGF.pdf')">
+                        🚧 ОТКРЫТЬ ПРЕДПИСАНИЕ КПП
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 9: ОТЧЁТ ОБ ИССЛЕДОВАНИИ А 88 -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ДЕПАРТАМЕНТ A.R.T. // ЛАБОРАТОРИЯ АЭС</span>
+                        <span class="status-pill status-dead">ЭКСПЕРИМЕНТ А-88</span>
+                    </div>
+                    <div class="card-title">ОТЧЁТ ОБ ИССЛЕДОВАНИИ А 88</div>
+                    <div class="card-alias">Радиационные тесты субъектов со штаммом АА-50</div>
+                    <p class="card-desc">
+                        Результаты воздействия экстремальных доз радиации на зараженных АА-50: гипертрофия костной и мышечной тканей, 
+                        растворение эпидермиса, вспышки ярости и экстренная остановка опытов из-за угрозы персоналу.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Лабораторный протокол (1 стр.)</span>
+                        <span><strong>Итог:</strong> Оба субъекта утилизированы из-за фона</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ДЕПАРТАМЕНТ A.R.T. // ОТЧЁТ ОБ ИССЛЕДОВАНИИ А 88', 'files/88.pdf')">
+                        ☢ ОТКРЫТЬ ПРОТОКОЛ А-88
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 10: ПОЛЕВОЕ ОБСЛЕДОВАНИЕ (КАПРАЛ КАМПОС) -->
+            <div class="dossier-card interactive-highlight" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ДЕПАРТАМЕНТ A.R.T. // КРИМИНАЛИСТИКА</span>
+                        <span class="status-pill status-dead">УГРОЗА КЛАССА «ГИБРИД»</span>
+                    </div>
+                    <div class="card-title">ПОЛЕВОЕ ОБСЛЕДОВАНИЕ: КАПРАЛ КАМПОС</div>
+                    <div class="card-alias">Анализ гибели отряда • Неизвестный мутант</div>
+                    <p class="card-desc">
+                        Вскрытие тел бойцов, уничтоженных на электростанции за 12 минут. Колотые раны от гигантских когтей 
+                        и следы тройных челюстей указывают на появление смертоносного существа-гибрида «Капитана».
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Патологоанатомический рапорт (1 стр.)</span>
+                        <span><strong>Вывод:</strong> Действовал одиночный сверххищник</span>
+                    </div>
+                    <button class="open-btn red-btn" onclick="openPdfModal('ПОЛЕВОЕ ОБСЛЕДОВАНИЕ // РАПОРТ КАПРАЛА КАМПОСА', 'files/kapral.pdf')">
+                        🧬 ОТКРЫТЬ РАПОРТ КАМПОСА
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 11: ЗАЯВКА ENG-6C-031 (ДЖЕЙС ХОЛДЕР) -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ЧВК «L.a.S» // ТЕХНИЧЕСКИЙ ОТДЕЛ</span>
+                        <span class="status-pill status-lore">ИНЦИДЕНТ // ПРИОРИТЕТ</span>
+                    </div>
+                    <div class="card-title">ЗАЯВКА ENG-6C-031: СБОЙ МОДУЛЯ 6С</div>
+                    <div class="card-alias">Переписка Джейса Холдера • Потеря биообразцов</div>
+                    <p class="card-desc">
+                        Перехваченное письмо руководителя исследовательской лаборатории Джейса Холдера о третьем за неделю 
+                        скачке напряжения: холодильный модуль 6С вышел из строя, все хранившиеся образцы уничтожены.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Электронная переписка (1 стр.)</span>
+                        <span><strong>Отправитель:</strong> jholder@rsu-labs.local</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ЗАЯВКА ENG-6C-031 // НЕИСПРАВНОСТЬ СКЛАДСКОГО МОДУЛЯ', 'files/sklad.pdf')">
+                        ⚡ ОТКРЫТЬ ПЕРЕПИСКУ ХОЛДЕРА
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 12: МЕДИЦИНСКИЙ ОТЧЁТ R1F -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ДЕПАРТАМЕНТ A.R.T. // МЕДСЛУЖБА</span>
+                        <span class="status-pill status-dead">ЭВАКУАЦИЯ // ПОТЕРИ</span>
+                    </div>
+                    <div class="card-title">МЕДИЦИНСКИЙ ОТЧЁТ R1F</div>
+                    <div class="card-alias">Сводка потерь совместной операции RIF и RAID</div>
+                    <p class="card-desc">
+                        Список тяжелораненых бойцов штрафбата и сапёров на экстренную эвакуацию БТР (Петро, Дмитрий, Элиас, 
+                        Стефан, Лазарь и Редрик после ампутации укушенной руки). Из 50 солдат в строю осталось 37.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Полевой медпротокол (2 стр.)</span>
+                        <span><strong>Статус:</strong> Сбор жетонов приостановлен</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ДЕПАРТАМЕНТ A.R.T. // МЕДИЦИНСКИЙ ОТЧЁТ R1F', 'files/R1F.pdf')">
+                        🩺 ОТКРЫТЬ МЕДИЦИНСКИЙ ОТЧЁТ
+                    </button>
+                </div>
+            </div>
+            <!-- КАРТОЧКА 13: ОТЧЁТ ОБ ИССЛЕДОВАНИИ АА 2150 -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ДЕПАРТАМЕНТ A.R.T. // ВИРУСОЛОГИЯ</span>
+                        <span class="status-pill status-lore">ИССЛЕДОВАНИЕ АА-2150</span>
+                    </div>
+                    <div class="card-title">ОТЧЁТ ОБ ИССЛЕДОВАНИИ АА 2150</div>
+                    <div class="card-alias">Влияние холода и радиации на патоген АА-50</div>
+                    <p class="card-desc">
+                        Опыты показали, что слабые штаммы вируса погибают зимой, но при облучении АА-50 мутирует, 
+                        заражает среду вдвое быстрее и вызывает у носителей костные наросты, вспышки ярости и выброс адреналина.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Исследовательский протокол (1 стр.)</span>
+                        <span><strong>Маркеры:</strong> Протокол WE-30, костные деформации</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ДЕПАРТАМЕНТ A.R.T. // ОТЧЁТ ОБ ИССЛЕДОВАНИИ АА 2150', 'files/2150.pdf')">
+                        🧪 ОТКРЫТЬ ПРОТОКОЛ АА-2150
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 14: ВВОДНЫЙ КОДЕКСНЫЙ ДОКУМЕНТ АЭС -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">МИНИСТЕРСТВО ЭНЕРГЕТИКИ МЕНЛО // АЭС</span>
+                        <span class="status-pill status-lore">ОТКРЫТЫЙ АРХИВ</span>
+                    </div>
+                    <div class="card-title">ДОБРО ПОЖАЛОВАТЬ НА АЭС (1989)</div>
+                    <div class="card-alias">Вводный кодексный документ • Закон о «Зеленой энергии»</div>
+                    <p class="card-desc">
+                        Официальная приветственная памятка для сотрудников атомной электростанции в Менро, основанной 
+                        в 1989 году администрацией Оливейры для обеспечения региона чистой и стабильной энергией.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Корпоративный кодекс (1 стр.)</span>
+                        <span><strong>Локация:</strong> АЭС в Менро</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ВВОДНЫЙ КОДЕКСНЫЙ ДОКУМЕНТ // АЭС МЕНРО', 'files/AEC.pdf')">
+                        ⚛ ОТКРЫТЬ КОДЕКС АЭС
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 15: ОТЧЁТ ПО ДЕЛУ 1100 (ДЕТОНАЦИЯ) -->
+            <div class="dossier-card interactive-highlight" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ЧВК «L.a.S» // ИНЦИДЕНТ НА АЭС</span>
+                        <span class="status-pill status-dead">ЧП // ДИВЕРСИЯ</span>
+                    </div>
+                    <div class="card-title">ДЕЛО 1100: ДЕТОНАЦИЯ В СЕКТОРЕ 2</div>
+                    <div class="card-alias">Взрыв на АЭС (11.03.3000) • Лукаш Добковски</div>
+                    <p class="card-desc">
+                        Расследование подрыва списанных противотанковых снарядов в Секторе 2. Начальник СБ Лукаш Добковски 
+                        тяжело ранен из-за срыва предохранителя; командование переходит к его помощнику Рамиресу.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Отчет об инциденте (2 стр.)</span>
+                        <span><strong>Статус:</strong> Утечки радиации нет, аудит складов</span>
+                    </div>
+                    <button class="open-btn red-btn" onclick="openPdfModal('ОТЧЁТ ПО ДЕЛУ 1100 // ДЕТОНАЦИЯ НА АЭС', 'files/1125.pdf')">
+                        💥 ОТКРЫТЬ ОТЧЁТ ПО ДЕЛУ 1100
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 16: ПИСЬМО БЛАГОДАРНОСТИ ПРЕЗИДЕНТА -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ДЕПАРТАМЕНТ A.R.T. // ПРАВИТЕЛЬСТВО</span>
+                        <span class="status-pill status-lore">ОБРАЩЕНИЕ</span>
+                    </div>
+                    <div class="card-title">ПИСЬМО БЛАГОДАРНОСТИ ПРЕЗИДЕНТА</div>
+                    <div class="card-alias">Оценочное письмо персоналу АЭС и объекта</div>
+                    <p class="card-desc">
+                        Официальная благодарность от имени Президента страны сотрудникам электростанции за их работу 
+                        по сдерживанию и подавлению вирусной эпидемии ради спасения населения.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Правительственная грамота (1 стр.)</span>
+                        <span><strong>Адресат:</strong> Персонал АЭС и объекта</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ДЕПАРТАМЕНТ A.R.T. // ПИСЬМО БЛАГОДАРНОСТИ ПРЕЗИДЕНТА', 'files/prezident.pdf')">
+                        📜 ОТКРЫТЬ ПИСЬМО ПРЕЗИДЕНТА
+                    </button>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКА 17: ЖУРНАЛ С ОТМЕТКАМИ ОБ УБИЙСТВАХ -->
+            <div class="dossier-card interactive-highlight" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ДЕПАРТАМЕНТ A.R.T. // ТРОФЕЙНЫЙ ЖУРНАЛ</span>
+                        <span class="status-pill status-dead">ПЕРЕВОД С РОССЛАНДСКОГО</span>
+                    </div>
+                    <div class="card-title">ЖУРНАЛ С ОТМЕТКАМИ ОБ УБИЙСТВАХ</div>
+                    <div class="card-alias">Реестр ликвидированных целей и собранных жетонов</div>
+                    <p class="card-desc">
+                        Личный список подтвержденных ликвидаций и найденных жетонов (включая жетон Гилберта Рибейро, 
+                        двойное убийство Родольфо Барбосы и добивание раненого Рауля Пэза), переведенный с россландского языка.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Полевой дневник / сводка (1 стр.)</span>
+                        <span><strong>Фигуранты:</strong> 19 бойцов (подтвержденные и пропавшие)</span>
+                    </div>
+                    <button class="open-btn red-btn" onclick="openPdfModal('ДЕПАРТАМЕНТ A.R.T. // ЖУРНАЛ С ОТМЕТКАМИ ОБ УБИЙСТВАХ', 'files/kills.pdf')">
+                        🎯 ОТКРЫТЬ ЖУРНАЛ ЛИКВИДАЦИЙ
+                    </button>
+                </div>
+            </div>
+            <!-- КАРТОЧКА 18: ДНЕВНИК ИНЖЕНЕРА (ВЛАДИМИР БЖОЧВЕНИЧ) -->
+            <div class="dossier-card" data-category="lore">
+                <div>
+                    <div class="card-top-meta">
+                        <span class="faction-tag">ЧВК «L.a.S» // ЛИЧНЫЕ ЗАПИСИ</span>
+                        <span class="status-pill status-lore">ПЕРЕВОД С РОССЛАНДСКОГО</span>
+                    </div>
+                    <div class="card-title">ДНЕВНИК ИНЖЕНЕРА: ЗАПИСЬ 47</div>
+                    <div class="card-alias">Владимир Бжочвенич • Эвакуация и поиск антидота</div>
+                    <p class="card-desc">
+                        Личная запись инженера из Россландии о необходимости создать антидот, недоверии к менронийцам, 
+                        желающим превратить вирус в оружие, и планах прорваться на БТР со Львом к командиру.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-specs">
+                        <span><strong>Формат:</strong> Личный дневник / перевод (1 стр.)</span>
+                        <span><strong>Упоминания:</strong> Россландия, Расония, Лев</span>
+                    </div>
+                    <button class="open-btn" onclick="openPdfModal('ДНЕВНИК ИНЖЕНЕРА // ВЛАДИМИР БЖОЧВЕНИЧ (ЗАПИСЬ 47)', 'files/vladimir.pdf')">
+                        📓 ОТКРЫТЬ ДНЕВНИК ИНЖЕНЕРА
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ВСТРОЕННЫЙ PDF-ПРОСМОТРЩИК -->
+    <div class="pdf-modal" id="pdfModal">
+        <div class="pdf-modal-bar">
+            <div class="pdf-modal-title" id="pdfModalTitle">ПРОСМОТР ДОКУМЕНТА</div>
+            <button class="pdf-close-btn" onclick="closePdfModal()">[ ESC / ЗАКРЫТЬ ДОКУМЕНТ ]</button>
+        </div>
+        <iframe id="pdfModalFrame" class="pdf-viewer-frame" src=""></iframe>
+    </div>
+
+    <footer>
+        UNION OF DISTRICTS • SUPREME COUNCIL // L.a.S ARCHIVE SYSTEM // ALL RIGHTS RESERVED
+    </footer>
+
+    <script>
+        function filterCards(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.dossier-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openPdfModal(title, pdfPath) {
+            document.getElementById('pdfModalTitle').innerText = title;
+            document.getElementById('pdfModalFrame').src = pdfPath + '#view=FitH';
+            document.getElementById('pdfModal').classList.add('open');
+        }
+
+        function closePdfModal() {
+            document.getElementById('pdfModal').classList.remove('open');
+            document.getElementById('pdfModalFrame').src = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePdfModal();
+        });
+</script>
+<!-- МОДАЛЬНОЕ ОКНО ПАРОЛЯ ДЛЯ КЕДРА -->
+<div class="pdf-modal" id="kedrLockModal" style="justify-content:center; align-items:center; padding:20px;">
+    <div style="border:2px solid #ff1e42; background:#0a0d14; padding:30px; max-width:440px; width:100%; text-align:center; box-shadow:0 0 35px rgba(255,30,66,0.3);">
+        <div style="color:#ff1e42; font-weight:bold; font-size:0.8rem; letter-spacing:2px; margin-bottom:10px;">
+            🔒 ДОСТУП ОГРАНИЧЕН // УРОВЕНЬ «ОМЕГА»
+        </div>
+        <h3 style="font-family:'Oswald', sans-serif; color:#fff; font-size:1.4rem; margin-bottom:12px;">
+            ЛИЧНОЕ ДЕЛО: ОПЕРАТИВНИК «КЕДР»
+        </h3>
+        <p style="color:#94a3b8; font-size:0.8rem; margin-bottom:18px; line-height:1.5;">
+            Файл зашифрован по Приказу № 408-ОБ.<br>
+            <span style="color:#ffb703;">Подсказка: номер расторгнутого контракта (3 цифры).</span>
+        </p>
+        <input type="password" id="kedrPassInput" placeholder="КОД ДОСТУПА..." 
+            style="width:100%; padding:12px; background:#040507; border:1px solid #00f0ff; color:#00f0ff; font-family:'JetBrains Mono', monospace; font-size:1rem; text-align:center; outline:none; margin-bottom:14px;"
+            onkeydown="if(event.key==='Enter') checkKedrCode()">
+        <div style="display:flex; gap:10px;">
+            <button onclick="closeKedrLock()" style="flex:1; padding:12px; background:#141923; border:1px solid #2a3447; color:#94a3b8; font-family:'Oswald', sans-serif; cursor:pointer;">ОТМЕНА</button>
+            <button onclick="checkKedrCode()" style="flex:2; padding:12px; background:#ff1e42; border:none; color:#fff; font-family:'Oswald', sans-serif; font-size:1rem; letter-spacing:1.5px; cursor:pointer;">ОТКРЫТЬ ДОСЬЕ</button>
+        </div>
+        <div id="kedrPassErr" style="color:#ff1e42; font-size:0.78rem; margin-top:12px; min-height:18px; font-weight:bold;"></div>
+    </div>
+</div>
+
+<script>
+    function openKedrLock() {
+        document.getElementById('kedrLockModal').classList.add('open');
+        document.getElementById('kedrPassInput').value = '';
+        document.getElementById('kedrPassErr').innerText = '';
+        setTimeout(() => document.getElementById('kedrPassInput').focus(), 100);
+    }
+
+    function closeKedrLock() {
+        document.getElementById('kedrLockModal').classList.remove('open');
+    }
+
+    function checkKedrCode() {
+        const code = document.getElementById('kedrPassInput').value.trim();
+        // Пароль: 678 (можешь поменять на любое слово прямо здесь в кавычках)
+        if (code === "678") {
+            window.location.href = "files/kedr/index.html";
+        } else {
+            document.getElementById('kedrPassErr').innerText = "⛔ НЕВЕРНЫЙ КОД ДОСТУПА";
+            document.getElementById('kedrPassInput').value = '';
+        }
+    }
+</script>
+
+</body>
+</html>
