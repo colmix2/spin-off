@@ -740,7 +740,7 @@
                     </div>
 
                     <div class="filter-bar">
-                        <button class="filter-btn active" onclick="filterCards('all', this)">[ ВСЕ ФАЙЛЫ (18) ]</button>
+                        <button class="filter-btn active" onclick="filterCards('all', this)">[ ВСЕ ФАЙЛЫ (27) ]</button>
                         <button class="filter-btn" onclick="filterCards('character', this)">[ ЛИЧНЫЕ ДЕЛА / КВЕНТЫ ]</button>
                         <button class="filter-btn" onclick="filterCards('lore', this)">[ СЕКРЕТНЫЕ АРХИВЫ И ЛОР ]</button>
                         <input type="text" id="archiveSearch" class="search-input" placeholder="> ПОИСК ПО БАЗЕ (ИМЯ, СЕКТОР, АА-50)..." oninput="applyFilters()">
@@ -1157,6 +1157,212 @@
                                 <button class="open-btn" onclick="openPdfModal('ДНЕВНИК ИНЖЕНЕРА // ВЛАДИМИР БЖОЧВЕНИЧ (ЗАПИСЬ 47)', 'vladimir.pdf')">📓 ОТКРЫТЬ ДНЕВНИК ИНЖЕНЕРА</button>
                             </div>
                         </div>
+                                                <!-- КАРТОЧКА 19 -->
+                        <div class="dossier-card interactive-highlight" data-category="lore">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // АЭС</span>
+                                    <span class="status-pill status-dead">АВАРИЯ // МУТАГЕН</span>
+                                </div>
+                                <div class="card-title">СРОЧНАЯ ЗАДАЧА: РЕАКТОР 4</div>
+                                <div class="card-alias">Старший научный сотрудник Дуарт • Разгерметизация</div>
+                                <p class="card-desc">
+                                    Экстренный вызов специалистов по опасным отходам в зал Реактора 4: прорыв заражённых привёл 
+                                    к повреждению трубопровода и разливу радиоактивной воды, вызывающей мутации.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Аварийная директива АЭС (1 стр.)</span>
+                                    <span><strong>Угроза:</strong> Смертельное излучение и мутаген</span>
+                                </div>
+                                <button class="open-btn red-btn" onclick="openPdfModal('TASK FORCE BERSERK // СРОЧНАЯ ЗАДАЧА: РЕАКТОР 4', 'reaktor4.pdf')">☢ ОТКРЫТЬ ДИРЕКТИВУ РЕАКТОРА</button>
+                            </div>
+                        </div>
+
+                        <!-- КАРТОЧКА 20 -->
+                        <div class="dossier-card" data-category="lore">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // ПОТЕРИ</span>
+                                    <span class="status-pill status-dead">СИГНАЛ БЕДСТВИЯ</span>
+                                </div>
+                                <div class="card-title">ПИСЬМО ОТЧАЯНИЯ</div>
+                                <div class="card-alias">Последний выживший • Оборона Сектора-2</div>
+                                <p class="card-desc">
+                                    Записка бойца после прорыва первой линии обороны: отряд ценой тяжёлых потерь увёл группу 
+                                    исследователей в Сектор-2 и сдерживает орду на лестнице в ожидании подкрепления.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Полевая записка (1 стр.)</span>
+                                    <span><strong>Локация:</strong> Лестничный пролёт Сектора-2</span>
+                                </div>
+                                <button class="open-btn" onclick="openPdfModal('TASK FORCE BERSERK // ПИСЬМО ОТЧАЯНИЯ', 'last.pdf')">🆘 ОТКРЫТЬ ПИСЬМО ВЫЖИВШЕГО</button>
+                            </div>
+                        </div>
+
+                        <!-- КАРТОЧКА 21 -->
+                        <div class="dossier-card" data-category="character">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // ДНЕВНИК</span>
+                                    <span class="status-pill status-lore">ЛИЧНЫЕ ЗАПИСИ</span>
+                                </div>
+                                <div class="card-title">ДНЕВНИК РЯДОВОГО МИГЕЛЯ</div>
+                                <div class="card-alias">Мнение об оперативнике Гилберте из MGF</div>
+                                <p class="card-desc">
+                                    Запись солдата перед отправкой на зачистку взорванной электростанции: впечатления от угрюмого 
+                                    и странного бойца MGF Гилберта и его более спокойного командира.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Страница дневника (1 стр.)</span>
+                                    <span><strong>Связи:</strong> Гилберт (MGF), Ликвидаторы</span>
+                                </div>
+                                <button class="open-btn" onclick="openPdfModal('ДНЕВНИК ВОЕННОСЛУЖАЩЕГО // РЯДОВОЙ МИГЕЛЬ', 'migel.pdf')">📓 ОТКРЫТЬ ДНЕВНИК МИГЕЛЯ</button>
+                            </div>
+                        </div>
+
+                        <!-- КАРТОЧКА 22 -->
+                        <div class="dossier-card" data-category="lore">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // РЕГЛАМЕНТ</span>
+                                    <span class="status-pill status-lore">ПРОТОКОЛ АЭС</span>
+                                </div>
+                                <div class="card-title">ТРЕБОВАНИЯ ПО ВЫПОЛНЕНИЮ ПРОЦЕДУР</div>
+                                <div class="card-alias">Инструкция по безопасности и передаче смен</div>
+                                <p class="card-desc">
+                                    Обязательный регламент для персонала электростанции: проверка экипировки, немедленные доклады 
+                                    о сбоях связи, раненых и аномалиях, а также отчётность при смене дежурства.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Служебный регламент (1 стр.)</span>
+                                    <span><strong>Статус:</strong> Обязательно для всех смен АЭС</span>
+                                </div>
+                                <button class="open-btn" onclick="openPdfModal('ПРОЦЕДУРЫ АЭС // ТРЕБОВАНИЯ ПО ВЫПОЛНЕНИЮ', 'Trebovanie.pdf')">📋 ОТКРЫТЬ РЕГЛАМЕНТ АЭС</button>
+                            </div>
+                        </div>
+
+                        <!-- КАРТОЧКА 23 -->
+                        <div class="dossier-card" data-category="lore">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // СНАБЖЕНИЕ</span>
+                                    <span class="status-pill status-dead">ДЕФИЦИТ // ЧП</span>
+                                </div>
+                                <div class="card-title">ПРОПАВШИЕ БОЕПРИПАСЫ</div>
+                                <div class="card-alias">Отчёт И. К. Амбросио • Приказ начальника Рамиреса</div>
+                                <p class="card-desc">
+                                    Аудит поставок вооружения для АЭС и лаборатории выявил критическую недостачу стволов и патронов. 
+                                    Из-за нехватки оружия начальник Рамирес разрешил обороняться пожарными топорами.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Интендантская сводка (2 стр.)</span>
+                                    <span><strong>Фигуранты:</strong> И. К. Амбросио, начальник Рамирес</span>
+                                </div>
+                                <button class="open-btn" onclick="openPdfModal('СНАБЖЕНИЕ АЭС // СПИСОК ПРОПАВШИХ БОЕПРИПАСОВ', 'boepripas.pdf')">📦 ОТКРЫТЬ СВОДКУ ПОСТАВОК</button>
+                            </div>
+                        </div>
+                        <!-- КАРТОЧКА 24 -->
+                        <div class="dossier-card interactive-highlight" data-category="character">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // ПОСЛЕДНИЙ БОЙ</span>
+                                    <span class="status-pill status-dead">ПОГИБ // ПРОПАЛ</span>
+                                </div>
+                                <div class="card-title">ПИСЬМО РЯДОВОГО ЭСПИНОСЫ</div>
+                                <div class="card-alias">Рядовой Дэви Эспиноса • Предупреждение штабу</div>
+                                <p class="card-desc">
+                                    Предсмертное послание из заваленных кровью тоннелей: офицеры мертвы, пули и гранаты не берут 
+                                    существ из темноты. Автор умоляет командование не присылать подкрепление и не искать отряд.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Предсмертное письмо (1 стр.)</span>
+                                    <span><strong>Директива:</strong> «Не пытайтесь вернуть это место»</span>
+                                </div>
+                                <button class="open-btn red-btn" onclick="openPdfModal('ПОСЛЕДНЕЕ ПИСЬМО // РЯДОВОЙ ДЭВИ ЭСПИНОСА', 'last2.pdf')">💀 ОТКРЫТЬ ПИСЬМО ЭСПИНОСЫ</button>
+                            </div>
+                        </div>
+
+                        <!-- КАРТОЧКА 25 -->
+                        <div class="dossier-card interactive-highlight" data-category="lore">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // ЗАРАЖЕНИЕ</span>
+                                    <span class="status-pill status-dead">ИНФИЦИРОВАН</span>
+                                </div>
+                                <div class="card-title">ПОСЛЕДНЕЕ ПРОЩАНИЕ</div>
+                                <div class="card-alias">Неизвестный боец • Гибель напарника Калеба</div>
+                                <p class="card-desc">
+                                    Запись бойца, оставшегося без патронов в запертой комнате после того, как он в панике бросил 
+                                    раненого друга Калеба на растерзание твари. Автор ранен в плечо и чувствует начало мутации.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Страница дневника (1 стр.)</span>
+                                    <span><strong>Статус:</strong> Неизбежное обращение автора</span>
+                                </div>
+                                <button class="open-btn red-btn" onclick="openPdfModal('ПОСЛЕДНЕЕ ПРОЩАНИЕ // ЗАПИСЬ ИЗ КАРАНТИНА', 'dnevnik.pdf')">🩸 ОТКРЫТЬ ЗАПИСЬ ЗАРАЖЁННОГО</button>
+                            </div>
+                        </div>
+
+                        <!-- КАРТОЧКА 26 -->
+                        <div class="dossier-card" data-category="character">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // ПЕРЕПИСКА</span>
+                                    <span class="status-pill status-lore">ПЕРЕХВАТ ПОЧТЫ</span>
+                                </div>
+                                <div class="card-title">ПЕРЕПИСКА СЕМЬИ ТЕЙЛОР</div>
+                                <div class="card-alias">Генерал Тейлор ↔ Рядовой Кайл Тейлор</div>
+                                <p class="card-desc">
+                                    Личные письма отца и сына: генерал пытается в обход командования уволить Кайла и вывезти из зоны 
+                                    «биологического кошмара», но рядовой наотрез отказывается бросать друзей из учебного лагеря.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Электронная переписка (2 стр.)</span>
+                                    <span><strong>Адреса:</strong> g.taylor@m-mil.local / k.taylor@m-mil.local</span>
+                                </div>
+                                <button class="open-btn" onclick="openPdfModal('ПЕРЕХВАТ ПОЧТЫ // ГЕНЕРАЛ ТЕЙЛОР И КАЙЛ ТЕЙЛОР', 'pismo.pdf')">✉ ОТКРЫТЬ ПЕРЕПИСКУ ТЕЙЛОРОВ</button>
+                            </div>
+                        </div>
+
+                        <!-- КАРТОЧКА 27 -->
+                        <div class="dossier-card interactive-highlight" data-category="lore">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">TASK FORCE BERSERK // РАЗВЕДКА</span>
+                                    <span class="status-pill status-dead">СЛЕД S.H.F.</span>
+                                </div>
+                                <div class="card-title">ОТЧЁТ О ПОДСОБНЫХ ПОМЕЩЕНИЯХ</div>
+                                <div class="card-alias">Сержант Сиерра • Зона дезактивации</div>
+                                <p class="card-desc">
+                                    После подрыва стены вестибюля штурмовая группа нашла на складе чужое лабораторное оборудование 
+                                    и иностранное оружие S.H.F. В конце рапорта оставлено предупреждение не заходить в душевые.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Отчёт о расследовании (1 стр.)</span>
+                                    <span><strong>Предупреждение:</strong> НЕ ЗАХОДИТЕ В ДУШЕВЫЕ</span>
+                                </div>
+                                <button class="open-btn red-btn" onclick="openPdfModal('ОТЧЁТ О РАССЛЕДОВАНИИ // СЕРЖАНТ СИЕРРА', 'otchet.pdf')">⚠ ОТКРЫТЬ ОТЧЁТ СИЕРРЫ</button>
+                            </div>
+                        </div>
+
 
                     </div>
                 </div>
