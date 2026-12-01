@@ -1407,6 +1407,27 @@
                     <div id="kedrPassErr" style="color:#ff1e42; font-size:0.78rem; margin-top:12px; min-height:18px; font-weight:bold;"></div>
                 </div>
             </div>
+            <!-- ▼▼▼ ВСТАВИТЬ СЮДА: ВСТУПЛЕНИЕ И КАТСЦЕНА ▼▼▼ -->
+            <div class="pdf-modal open" id="cutsceneOverlay" style="z-index: 19; justify-content: center; align-items: center; background: #040810;">
+                <div id="cutscenePrompt" style="border: 2px solid var(--cyan); background: rgba(6, 22, 38, 0.95); padding: 32px; max-width: 460px; width: 90%; text-align: center; box-shadow: 0 0 35px var(--cyan-glow);">
+                    <div style="color: var(--amber); font-size: 0.78rem; letter-spacing: 2px; margin-bottom: 10px;">
+                        [ ВХОДЯЩИЙ ВИДЕОПАКЕТ // L.a.S ]
+                    </div>
+                    <h3 style="font-family: 'Oswald', sans-serif; color: #fff; font-size: 1.5rem; letter-spacing: 1px; margin-bottom: 22px;">
+                        ЖЕЛАЕТЕ ЛИ ПРОСМОТРЕТЬ КАТСЦЕНУ?
+                    </h3>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="open-btn" onclick="playCutscene()">▶ ДА, СМОТРЕТЬ</button>
+                        <button class="open-btn red-btn" onclick="skipCutscene()">✖ ПРОПУСТИТЬ</button>
+                    </div>
+                </div>
+
+                <video id="cutsceneVideo" src="1201(1).mp4" playsinline style="display: none; width: 100%; height: 100%; object-fit: contain; background: #000;"></video>
+                <button id="skipVideoBtn" class="pdf-close-btn" onclick="skipCutscene()" style="display: none; position: absolute; top: 18px; right: 24px; z-index: 20;">
+                    [ ПРОПУСТИТЬ КАТСЦЕНУ ]
+                </button>
+            </div>
+            <!-- ▲▲▲ КОНЕЦ ВСТАВКИ ▲▲▲ -->
 
         </div>
     </div>
@@ -1583,6 +1604,28 @@
                 closeKedrLock();
             }
         });
+        /* ================= КАТСЦЕНА ПРИ ВХОДЕ ================= */
+        function playCutscene() {
+            const prompt = document.getElementById('cutscenePrompt');
+            const video = document.getElementById('cutsceneVideo');
+            const skipBtn = document.getElementById('skipVideoBtn');
+
+            prompt.style.display = 'none';
+            video.style.display = 'block';
+            skipBtn.style.display = 'block';
+
+            video.play();
+            video.onended = skipCutscene; // Автоматически откроет архив, когда ролик закончится
+        }
+
+        function skipCutscene() {
+            const overlay = document.getElementById('cutsceneOverlay');
+            const video = document.getElementById('cutsceneVideo');
+            video.pause();
+            video.src = '';
+            overlay.classList.remove('open');
+        }
+   
     </script>
 
 </body>
