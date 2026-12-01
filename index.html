@@ -46,7 +46,6 @@
             filter: drop-shadow(0 0 30px rgba(0, 200, 255, 0.25));
         }
 
-        /* БЕЛАЯ ФИГУРНАЯ РАМКА */
         .tablet-frame {
             position: absolute;
             inset: 0;
@@ -64,7 +63,6 @@
             );
         }
 
-        /* ДЕКОР НА КОРПУСЕ */
         .frame-detail-left, .frame-detail-right {
             position: absolute;
             top: 22%;
@@ -99,7 +97,6 @@
             animation: led-pulse 3s infinite ease-in-out;
         }
 
-        /* ЭКРАН ПЛАНШЕТА */
         .tablet-screen {
             position: absolute;
             top: 5.2%;
@@ -122,12 +119,10 @@
                 inset 0 0 18px rgba(0, 220, 255, 0.25);
         }
 
-        /* ПЕРЕКРАСКА КАРТИНКИ LAS В ГОЛУБОЙ */
         .blue-logo-tint {
             filter: brightness(0) invert(1) sepia(1) saturate(5) hue-rotate(155deg) drop-shadow(0 0 10px rgba(0, 229, 255, 0.85));
         }
 
-        /* ВОДЯНОЙ ЗНАК LAS ПО ЦЕНТРУ ФОНА */
         .corp-watermark {
             position: absolute;
             top: 52%;
@@ -141,7 +136,6 @@
             z-index: 1;
         }
 
-        /* ЭФФЕКТЫ СТЕКЛА И ТВ-ШУМА */
         .glass-glare {
             position: absolute;
             inset: 0;
@@ -440,7 +434,190 @@
         }
         .pdf-close-btn:hover { background: var(--red); color: #fff; }
         .pdf-viewer-frame { flex: 1; width: 100%; border: none; background: #080a0f; }
-    </style>
+         /* 1. АНИМАЦИЯ ВКЛЮЧЕНИЯ ЭКРАНА (CRT TURN-ON) */
+        .tablet-screen {
+            animation: crt-power-on 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes crt-power-on {
+            0% {
+                transform: scaleY(0.005) scaleX(0.2);
+                filter: brightness(4);
+                opacity: 0;
+            }
+            40% {
+                transform: scaleY(0.005) scaleX(1);
+                filter: brightness(3);
+                opacity: 1;
+            }
+            100% {
+                transform: scaleY(1) scaleX(1);
+                filter: brightness(1);
+                opacity: 1;
+            }
+        }
+
+        /* 2. ЖИВЫЕ ЧАСЫ В ШАПКЕ */
+        .sys-clock {
+            font-size: 0.72rem;
+            color: #bae6fd;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            padding: 4px 10px;
+            letter-spacing: 1px;
+        }
+
+        /* 3. СТРОКА ПОИСКА В ПАНЕЛИ ФИЛЬТРОВ */
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            background: rgba(4, 14, 26, 0.85);
+            border: 1px solid var(--border);
+            color: var(--cyan);
+            padding: 9px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input::placeholder {
+            color: rgba(125, 211, 252, 0.45);
+        }
+
+        .search-input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }   
+        /* ================= 1. БОЕВОЙ КРАСНЫЙ РЕЖИМ «ОМЕГА» ================= */
+        body.omega-mode .tablet-container {
+            filter: drop-shadow(0 0 32px rgba(255, 30, 66, 0.35));
+        }
+        body.omega-mode .status-led {
+            background: #ff1e42;
+            box-shadow: 0 0 12px #ff1e42;
+        }
+        body.omega-mode .tablet-screen {
+            background: radial-gradient(circle at center, rgba(220, 20, 50, 0.2) 0%, rgba(110, 10, 25, 0.38) 100%);
+            box-shadow: inset 0 0 50px rgba(25, 0, 5, 0.9), inset 0 0 20px rgba(255, 30, 66, 0.3);
+        }
+        body.omega-mode .blue-logo-tint {
+            filter: brightness(0) invert(1) sepia(1) saturate(6) hue-rotate(315deg) drop-shadow(0 0 12px rgba(255, 30, 66, 0.9));
+        }
+        body.omega-mode .screen-corners {
+            background:
+                linear-gradient(to right, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 0 0,
+                linear-gradient(to bottom, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 0 0,
+                linear-gradient(to left, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 100% 0,
+                linear-gradient(to bottom, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 100% 0,
+                linear-gradient(to right, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 0 100%,
+                linear-gradient(to top, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 0 100%,
+                linear-gradient(to left, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 100% 100%,
+                linear-gradient(to top, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 100% 100%;
+            background-repeat: no-repeat;
+            background-size: 16px 16px;
+        }
+        body.omega-mode .top-bar {
+            background: rgba(24, 4, 8, 0.88);
+            border-bottom-color: rgba(255, 30, 66, 0.5);
+        }
+        body.omega-mode .hero-terminal,
+        body.omega-mode .dossier-card {
+            background: rgba(34, 6, 12, 0.72);
+            border-color: rgba(255, 30, 66, 0.3);
+        }
+        body.omega-mode .hero-terminal { border-left-color: #ff1e42; }
+        body.omega-mode .dossier-card:hover {
+            background: rgba(50, 10, 18, 0.88);
+            border-color: #ff1e42;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 22px rgba(255, 30, 66, 0.25);
+        }
+        body.omega-mode .faction-tag,
+        body.omega-mode .link-status,
+        body.omega-mode .site-sub { color: #ff8fa3; }
+        body.omega-mode .hud-dot { background: #ff1e42; box-shadow: 0 0 8px #ff1e42; }
+        body.omega-mode .tablet-scroll-area::-webkit-scrollbar-thumb { background: rgba(255, 30, 66, 0.55); }
+
+        /* КНОПКА ПЕРЕКЛЮЧЕНИЯ СПЕКТРА И СЧЕТЧИК ПРОГРЕССА */
+        .spectrum-btn {
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            padding: 5px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 1px;
+        }
+        .spectrum-btn:hover { background: var(--cyan); color: #000; }
+        body.omega-mode .spectrum-btn {
+            background: rgba(255, 30, 66, 0.2);
+            border-color: #ff1e42;
+            color: #ff1e42;
+        }
+        body.omega-mode .spectrum-btn:hover { background: #ff1e42; color: #fff; }
+
+        .progress-counter {
+            font-size: 0.72rem;
+            color: var(--amber);
+            border: 1px solid rgba(255, 183, 3, 0.4);
+            background: rgba(255, 183, 3, 0.08);
+            padding: 5px 10px;
+            letter-spacing: 1px;
+        }
+
+        /* ================= 2. БЕГУЩАЯ СТРОКА РАДИОПЕРЕХВАТОВ ================= */
+        .radio-ticker {
+            background: rgba(2, 10, 18, 0.85);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+            padding: 6px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 5;
+            flex-shrink: 0;
+            font-size: 0.74rem;
+            color: #7dd3fc;
+        }
+        body.omega-mode .radio-ticker {
+            background: rgba(18, 2, 5, 0.88);
+            border-bottom-color: rgba(255, 30, 66, 0.35);
+            color: #fda4af;
+        }
+        .radio-track {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker-scroll 42s linear infinite;
+        }
+        .radio-ticker:hover .radio-track { animation-play-state: paused; }
+        .radio-tag { color: var(--red); font-weight: bold; margin-right: 6px; }
+        .radio-sep { color: var(--amber); margin: 0 24px; }
+
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* ================= 3. ШТАМП «ПРОСМОТРЕНО» НА КАРТОЧКЕ ================= */
+        .dossier-card.viewed-card {
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+        .viewed-stamp {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            color: var(--green);
+            border: 1px solid var(--green);
+            background: rgba(16, 185, 129, 0.12);
+            text-transform: uppercase;
+        }
+
+</style>
 </head>
 <body>
 
@@ -468,12 +645,91 @@
                     </div>
                 </div>
                 <div class="header-right">
-                    <span class="link-status"><i class="hud-dot"></i>LAS.OS // LINK ACTIVE</span>
+                    <span class="progress-counter" id="readCounter">ИЗУЧЕНО: 0 / 18</span>
+                    <button class="spectrum-btn" id="spectrumToggle" onclick="toggleSpectrum()">[ СПЕКТР: СТАНДАРТ ]</button>
+                    <span class="sys-clock" id="sysClock">00:00:00</span>
                     <div class="access-badge">ДОПУСК: УРОВЕНЬ «ОМЕГА»</div>
                 </div>
+
             </header>
 
             <div class="tablet-scroll-area">
+            <!-- БЕГУЩАЯ СТРОКА РАДИОПЕРЕХВАТОВ L.a.S -->
+            <div class="radio-ticker">
+                <div class="radio-track" style="animation-duration: 195s;">
+                    <span class="radio-tag">[ПЕРЕХВАТ // ЧАСТОТА ТОС]:</span> «Борту-7! Мне плевать на его давление, колите Трою адреналин! Нам нужен устный отчет о зачистке Второго сектора прямо сейчас!»
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ВЗЛОМ ЭФИРА // НЕИЗВЕСТНЫЙ]:</span> ЛаС убивает своих. Думайте.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ЗВОНОК ИЗ ЦЕНТРА // 03:45:00]:</span> «Ало, АЭС? Да-да, Код "Магнум". Нет-нет, эвакуации не будет, аннигиляция».
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[СРОЧНО В НОМЕР // ПЕРЕГОВОРЫ НА КРЫШЕ]:</span> АШАЛЕТЬ!! Малолетний огузок из Россландии в одну каску развёл двух суровых дядек из «Атлантиса» и «S.H.F.» и устроил союз между двумя ЧВК!! Взрослые дяди в шоке, дипломаты курят в сторонке.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ТРОФЕЙНЫЙ ЖУРНАЛ // ПЕРЕВОД С РОССЛАНДСКОГО]:</span> «Гилберт Рибейро — найден жетон, не моё убийство. Оскар Кастро — этот дал хороший бой. Лопес? Выстрелил в него, но тот убежал, позже слышал крики...»
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ПЕРЕХВАТ // СЕКТОР-14]:</span> «А-ХА-ХА-ХА! А ВОТ И Я! ЩА ТЕБЕ ГОЛОВА-ГЛАЗА БУДЕТ!» — зафиксирован срыв Сотрудника №231 с кувалдой Командира Россландии.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ЧАСТОТА «КЕДРА» // ПОМЕХИ]:</span> «Магнум»? Не, не слышали. Окуляр сгорел, но глаза на месте, пацаны.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[РЕЕСТР МУТАЦИЙ // ОБЪЕКТ «ГИЛБЕРТ»]:</span> На стенах в зоне обитания объекта обнаружены надписи кровью «STAY OUT OF MY WAY». Отстреливает и своих, и заражённых. Штаб проигнорировал рапорты о его психопатии ещё до высадки.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[КАПТЁРКА ATLANTIS // ОПИСЬ]:</span> Сотрудник №231 снова пытался пронести на задание бриаровую трубку и кисет табака с вишней и дёгтем. Изъято под роспись.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ДЕЛО 1100 // СЛУЖЕБНАЯ ПРОВЕРКА]:</span> Начальник СБ Лукаш Добковски вручную таскал поддон со списанными противотанковыми снарядами без заявки и сапёров. Итог: минус кабинет, минус трубы охлаждения, плюс переломы.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[СВОДКА «ОРИОНА» // ЗАКРЫТО]:</span> Проникли на АЭС под видом персонала и распылили АА-50 чисто «по приколу» ради полевых тестов. Итог: минус три государства и потерянные чертежи «Игниса».
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[РАДИОЭФИР ОТРЯДА ПЕРЕХВАТА]:</span> «ПОШЛИ ВСЕ НАХУЙ! СМОТРИ НЕ ОБОСРИСЬ!» — лейтенант Долорофф под тройной дозой стимуляторов отказался сдаваться бойцам «Атлантиса».
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ДЕПАРТАМЕНТ A.R.T. // МЕДСВОДКА R1F]:</span> Срочная эвакуация БТР: Петро, Дмитрий, Элиас, Стефан, Лазарь и Редрик (после ампутации укушенной руки). В строю 37 из 50. Сбор жетонов приостановлен.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[КОДЕКС АЭС // АРХИВ 1989]:</span> «АЭС. В чистое, светлое завтра» — старый плакат в холле энергоблока смотрится особенно иронично на фоне кислотных плевунов и радиации.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ЛАБОРАТОРИЯ ХАРРИНГТОНА // ТЕСТ №2]:</span> Образец №2 («Белоглазый штурмовик») обладает чудовищной силой, но настолько тупой, что не догадался нажать на дверную ручку. Признан неэффективным.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[РЕЕСТР УГРОЗ // ОБЪЕКТ «МИХАИЛ»]:</span> Старший пожарный АЭС заблокирован автоматикой в шлюзе реактора вместе с заражёнными. Осознаёт превращение и плачет от бессилия, размахивая тяжёлым пожарным топором.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ПРИКАЗ О НАГРАЖДЕНИИ // ATLANTIS]:</span> Сотрудник №412 представлен к медали «Закрыл кухню» и ордену «Ледовое Побоище». За что — засекречено.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[БУХГАЛТЕРИЯ ATLANTIS]:</span> Напоминаем бойцам класса «С»: 25% от каждого гонорара автоматически удерживаются в счёт оплаты ваших полимерных имплантов. Страховые бенефициары отсутствуют.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[КПП MGF // ДИРЕКТИВА]:</span> Бойцы RIF снова пытаются прорваться через КПП, чтобы прорекламировать свой канал на WorldVIEW. Огонь на поражение без предупреждения.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ОТДЕЛ КАДРОВ S.H.F.]:</span> Уважаемые сотрудники! Если ваш куратор Тайфон внезапно стал вежливым и хвалит вас за работу — поздравляем, вас собираются кинуть.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[БИЗНЕС-НОВОСТИ // PMC ATLANTIS]:</span> ЧВК «Атлантис» открыла новый стартап: похищаем лейтенантов с военных баз, ломаем им пальцы в подвале, а потом предлагаем «уникальный карьерный рост и дружный коллектив».
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ФОРБС АЙРЛАНДИИ // УСПЕШНЫЙ УСПЕХ]:</span> «Атлантис» придумал новый бизнес-план! Заходим в зону смертельной эпидемии, теряем весь отряд, тырим флешку с чертежами когтей, которые взрываются в руке. Профит 1000%!
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[HR-ОТДЕЛ ATLANTIS // ВАКАНСИЯ]:</span> Внимание! Новый бизнес-пакет от «Атлантиса»: если вас убьют на задании, ваша зарплата не сгорит — она выгодно перейдёт в доход компании! Успей подписать контракт Класса-С!
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[АКАДЕМИЯ S.H.F. // ОТДЕЛ «ОРИОН»]:</span> Только в S.H.F. ботаников и химиков сначала полгода пиздят на полигоне в тяжёлой броне, чтобы они научились стрелять, и только потом выдают пробирки. Наука должна быть с кулаками!
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[HR-РЕКРУТИНГ S.H.F.]:</span> Отличное собеседование в Secret Highly Fighters: бьём кандидата в шею, закидываем в багажник, колем чип лояльности и говорим: «Либо работаешь на нас, либо сотрём мозг до состояния овоща. Устраивает?»
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ДЕВИЗ ДНЯ // S.H.F.]:</span> «We're all brothers in a perfect world» — сказали учёные «Ориона» и запустили смертельный штамм АА-50 в вентиляцию АЭС чисто ради прикола. Братская любовь, хули.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[СЛУЖБА ПСИХ-ПОМОЩИ S.H.F.]:</span> Зам. главы «Ориона» К. Харрингтон снова подозревает, что санитаров, куратора и кофемашину подменили на двойников-самозванцев. Выписали ему нейро-блокировку и билет в один конец.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ВОЕНКОМАТ РОССЛАНДИИ // НАБОР В RAID]:</span> В элитное спецподразделение RAID требуются бойцы! Требования: 16 лет, отсутствие мозгов, отвёртка для починки БТРа и желание сдохнуть в подвале за блестящий кругляш для бати.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[СВОДКА СЕКТОРА-02 // ПОЗЫВНОЙ «СПАЙДЕР»]:</span> Шестнадцатилетний разведчик RAID с прибором невидимости вместо сбора разведданных в одиночку полез в рукопашную, завалил «языка» и получил леща от своих же. Гений тактики!
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ТЕХОТДЕЛ RIF // РАПОРТ]:</span> У нас 20 раненых, штурмовики Менрондии вскрывают ворота, а проводку в единственном БТРе чинит школьник, который вчера курсы автомеханика закончил. Что может пойти не так?
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ВЕСТНИК РОССЛАНДИИ // ПАРАД]:</span> «Родине нужны герои!» — заявили в штабе и отправили в мясорубку с мутантами шестнадцатилетнего пацана с кнопочным телефоном, чтобы он звонил маме между перестрелками.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[МЕДБЛОК ATLANTIS // ЭПИКРИЗ №231]:</span> Пациент С. Долорофф вколол тройную дозу боевых стимуляторов, спёр кувалду убитого врага, погнался за шестнадцатилетним пацаном и словил остановку сердца прямо на решётке. Гений кардиологии!
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ОТДЕЛ СНАБЖЕНИЯ // РАПОРТ]:</span> Лейтенант «Трой» в 20 лет выглядит на все 50, носит фуражку поверх противогаза и заблокировал на нём фиксаторы, чтобы не снимать. Как он в нём курит свою трубку — наука объяснить бессильна.
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ПАМЯТКА ДЛЯ СОТРУДНИКА №231]:</span> Сергей, напоминаем: ты знаешь наизусть весь устав СБ, но опять забыл, как зовут твоего напарника по патрулю. Загляни в свой блокнот, дед!
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ИНСПЕКЦИЯ БРОНИ // ЭКЗОСКЕЛЕТ «МОЛОХ»]:</span> Вместо починки плазменных когтей «Игнис» пилот вырезал всю электронику и прикрутил три титановых ножа на соплях. При пиковых нагрузках броня бьёт током самого хозяина. Надёжно, как швейцарские часы!
+                    <span class="radio-sep">///</span>
+                    <span class="radio-tag">[ПСИ-ЧАСТОТА «БАСТИОНА»]:</span> «Шум, шум, шум, глас, шепот... Ты сплавлен, сшит из нас. Такт, такт, шов, откат... И нет покоя тем, кто глух...»
+                </div>
+            </div>
                 <div class="container">
                     <div class="hero-terminal">
                         <h2>БАЗА ДАННЫХ ИНЦИДЕНТОВ И ОПЕРАТИВНИКОВ</h2>
@@ -487,6 +743,7 @@
                         <button class="filter-btn active" onclick="filterCards('all', this)">[ ВСЕ ФАЙЛЫ (18) ]</button>
                         <button class="filter-btn" onclick="filterCards('character', this)">[ ЛИЧНЫЕ ДЕЛА / КВЕНТЫ ]</button>
                         <button class="filter-btn" onclick="filterCards('lore', this)">[ СЕКРЕТНЫЕ АРХИВЫ И ЛОР ]</button>
+                        <input type="text" id="archiveSearch" class="search-input" placeholder="> ПОИСК ПО БАЗЕ (ИМЯ, СЕКТОР, АА-50)..." oninput="applyFilters()">
                     </div>
 
                     <div class="cards-grid" id="cardsGrid">
@@ -650,7 +907,6 @@
                                 <button class="open-btn red-btn" onclick="openPdfModal('ПРОТОКОЛ АА-50 // МОРФОЛОГИЯ И РЕЕСТР БИОУГРОЗ', 'aa50.pdf')">☣ ОТКРЫТЬ ОТЧЕТ ПО ВИРУСУ</button>
                             </div>
                         </div>
-
                         <!-- КАРТОЧКА 8 -->
                         <div class="dossier-card" data-category="lore">
                             <div>
@@ -673,6 +929,7 @@
                                 <button class="open-btn" onclick="openPdfModal('УВЕДОМЛЕНИЕ ДЛЯ КПП // ПЕРСОНАЛ MGF', 'MGF.pdf')">🚧 ОТКРЫТЬ ПРЕДПИСАНИЕ КПП</button>
                             </div>
                         </div>
+
                         <!-- КАРТОЧКА 9 -->
                         <div class="dossier-card" data-category="lore">
                             <div>
@@ -741,7 +998,6 @@
                                 <button class="open-btn" onclick="openPdfModal('ЗАЯВКА ENG-6C-031 // НЕИСПРАВНОСТЬ СКЛАДСКОГО МОДУЛЯ', 'sklad.pdf')">⚡ ОТКРЫТЬ ПЕРЕПИСКУ ХОЛДЕРА</button>
                             </div>
                         </div>
-
                         <!-- КАРТОЧКА 12 -->
                         <div class="dossier-card" data-category="lore">
                             <div>
@@ -764,6 +1020,7 @@
                                 <button class="open-btn" onclick="openPdfModal('ДЕПАРТАМЕНТ A.R.T. // МЕДИЦИНСКИЙ ОТЧЁТ R1F', 'R1F.pdf')">🩺 ОТКРЫТЬ МЕДИЦИНСКИЙ ОТЧЁТ</button>
                             </div>
                         </div>
+
                         <!-- КАРТОЧКА 13 -->
                         <div class="dossier-card" data-category="lore">
                             <div>
@@ -945,20 +1202,134 @@
     </div>
 
     <script>
+        /* ================= 1. ТАКТИЧЕСКИЙ СИНТЕЗАТОР ЗВУКА ================= */
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type, duration, vol = 0.04) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('.filter-btn, .open-btn, .pdf-close-btn, .spectrum-btn')) {
+                playTone(950, 'sine', 0.04, 0.02);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.filter-btn, .open-btn, .pdf-close-btn, .spectrum-btn')) {
+                playTone(620, 'triangle', 0.08, 0.05);
+            }
+        });
+
+        /* ================= 2. ПЕРЕКЛЮЧАТЕЛЬ СПЕКТРОВ (ГОЛУБОЙ / ОМЕГА) ================= */
+        function toggleSpectrum() {
+            const isOmega = document.body.classList.toggle('omega-mode');
+            const btn = document.getElementById('spectrumToggle');
+            if (isOmega) {
+                btn.innerText = '[ СПЕКТР: ОМЕГА ]';
+                playTone(220, 'sawtooth', 0.18, 0.06);
+                setTimeout(() => playTone(180, 'sawtooth', 0.25, 0.06), 140);
+            } else {
+                btn.innerText = '[ СПЕКТР: СТАНДАРТ ]';
+                playTone(740, 'sine', 0.15, 0.05);
+            }
+        }
+
+        /* ================= 3. СЧЕТЧИК ИЗУЧЕННЫХ ДОСЬЕ И ШТАМПЫ ================= */
+        let viewedDocs = JSON.parse(localStorage.getItem('las_viewed_docs') || '[]');
+
+        function markCardAsViewed(title) {
+            if (!viewedDocs.includes(title)) {
+                viewedDocs.push(title);
+                localStorage.setItem('las_viewed_docs', JSON.stringify(viewedDocs));
+            }
+            renderViewedState();
+        }
+
+        function renderViewedState() {
+            const cards = document.querySelectorAll('.dossier-card');
+            let count = 0;
+
+            cards.forEach(card => {
+                const titleEl = card.querySelector('.card-title');
+                if (!titleEl) return;
+                const title = titleEl.innerText.trim();
+
+                if (viewedDocs.includes(title)) {
+                    count++;
+                    card.classList.add('viewed-card');
+                    if (!card.querySelector('.viewed-stamp')) {
+                        const stamp = document.createElement('div');
+                        stamp.className = 'viewed-stamp';
+                        stamp.innerText = '✓ ИЗУЧЕНО ОПЕРАТИВНИКОМ';
+                        titleEl.insertAdjacentElement('afterend', stamp);
+                    }
+                }
+            });
+
+            const counterEl = document.getElementById('readCounter');
+            if (counterEl) counterEl.innerText = `ИЗУЧЕНО: ${count} / ${cards.length}`;
+        }
+
+        // Отмечаем клики по ссылкам (las.html, raid.html) как изученные
+        document.querySelectorAll('a.open-btn').forEach(link => {
+            link.addEventListener('click', () => {
+                const card = link.closest('.dossier-card');
+                const title = card.querySelector('.card-title').innerText.trim();
+                markCardAsViewed(title);
+            });
+        });
+
+        renderViewedState();
+
+        /* ================= 4. ЖИВЫЕ СИСТЕМНЫЕ ЧАСЫ ================= */
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ru-RU', { hour12: false });
+            const clockEl = document.getElementById('sysClock');
+            if (clockEl) clockEl.innerText = timeStr;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        /* ================= 5. ФИЛЬТРЫ + ЖИВОЙ ПОИСК ================= */
+        let currentCategory = 'all';
+
         function filterCards(category, btn) {
+            currentCategory = category;
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            applyFilters();
+        }
 
+        function applyFilters() {
+            const searchEl = document.getElementById('archiveSearch');
+            const query = searchEl ? searchEl.value.toLowerCase().trim() : '';
             document.querySelectorAll('.dossier-card').forEach(card => {
-                if (category === 'all' || card.dataset.category === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
+                const matchesCategory = (currentCategory === 'all' || card.dataset.category === currentCategory);
+                const matchesSearch = card.innerText.toLowerCase().includes(query);
+                card.style.display = (matchesCategory && matchesSearch) ? 'flex' : 'none';
             });
         }
 
+        /* ================= 6. МОДАЛЬНЫЕ ОКНА И ПАРОЛЬ КЕДРА ================= */
         function openPdfModal(title, pdfPath) {
+            playTone(1100, 'sine', 0.12, 0.05);
+            // Находим карточку, с которой открыли PDF, и ставим штамп
+            if (event && event.target) {
+                const card = event.target.closest('.dossier-card');
+                if (card) markCardAsViewed(card.querySelector('.card-title').innerText.trim());
+            }
             document.getElementById('pdfModalTitle').innerText = title;
             document.getElementById('pdfModalFrame').src = pdfPath + '#view=FitH';
             document.getElementById('pdfModal').classList.add('open');
@@ -970,6 +1341,7 @@
         }
 
         function openKedrLock() {
+            playTone(300, 'sawtooth', 0.15, 0.05);
             document.getElementById('kedrLockModal').classList.add('open');
             document.getElementById('kedrPassInput').value = '';
             document.getElementById('kedrPassErr').innerText = '';
@@ -984,8 +1356,12 @@
             const code = document.getElementById('kedrPassInput').value.trim();
 
             if (code === "678") {
-                window.location.href = "kedr.html";
+                markCardAsViewed("ОПЕРАТИВНИК «КЕДР»");
+                playTone(880, 'sine', 0.15, 0.06);
+                setTimeout(() => playTone(1320, 'sine', 0.25, 0.06), 120);
+                setTimeout(() => { window.location.href = "kedr.html"; }, 350);
             } else {
+                playTone(140, 'sawtooth', 0.35, 0.08);
                 document.getElementById('kedrPassErr').innerText = "⛔ НЕВЕРНЫЙ КОД ДОСТУПА";
                 document.getElementById('kedrPassInput').value = '';
             }
