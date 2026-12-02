@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UNION OF DISTRICTS // ЦЕНТРАЛЬНЫЙ АРХИВ L.a.S [ОМЕГА]</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-void: #070a0f;
@@ -21,6 +21,9 @@
             --cyan-glow: rgba(0, 240, 255, 0.28);
             --amber: #ffb703;
             --green: #10b981;
+            --bg-board: #141619;
+            --grid-minor: rgba(255, 255, 255, 0.03);
+            --grid-major: rgba(255, 255, 255, 0.065);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -114,9 +117,10 @@
             );
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            box-shadow: 
+            box-shadow:
                 inset 0 0 45px rgba(0, 10, 20, 0.85),
                 inset 0 0 18px rgba(0, 220, 255, 0.25);
+            animation: crt-power-on 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         }
 
         .blue-logo-tint {
@@ -186,7 +190,7 @@
             opacity: 0.11;
             pointer-events: none;
             z-index: 2;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
             animation: static-glitch 0.2s infinite steps(2);
         }
 
@@ -204,6 +208,11 @@
             );
         }
 
+        @keyframes crt-power-on {
+            0% { transform: scaleY(0.005) scaleX(0.2); filter: brightness(4); opacity: 0; }
+            40% { transform: scaleY(0.005) scaleX(1); filter: brightness(3); opacity: 1; }
+            100% { transform: scaleY(1) scaleX(1); filter: brightness(1); opacity: 1; }
+        }
         @keyframes static-glitch {
             0% { transform: translate(0, 0); }
             25% { transform: translate(-3%, 2%); }
@@ -213,6 +222,7 @@
         }
         @keyframes sweep { 0% { top: -15%; } 100% { top: 115%; } }
         @keyframes led-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
         /* ================= ВНУТРЕННИЙ ИНТЕРФЕЙС АРХИВА ================= */
         .top-bar {
             background: rgba(5, 16, 28, 0.85);
@@ -225,6 +235,8 @@
             z-index: 5;
             backdrop-filter: blur(8px);
             flex-shrink: 0;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .logo-area { display: flex; align-items: center; gap: 16px; }
@@ -239,18 +251,15 @@
         }
 
         .site-sub { font-size: 0.72rem; color: var(--dim); letter-spacing: 1px; }
-        .header-right { display: flex; align-items: center; gap: 16px; }
-        .link-status { font-size: 0.72rem; color: var(--cyan); letter-spacing: 1.5px; }
+        .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-        .hud-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            background: #00f0ff;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #00f0ff;
-            margin-right: 6px;
-            animation: led-pulse 1.5s infinite;
+        .sys-clock {
+            font-size: 0.72rem;
+            color: #bae6fd;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            padding: 4px 10px;
+            letter-spacing: 1px;
         }
 
         .access-badge {
@@ -322,6 +331,22 @@
             background: rgba(0, 240, 255, 0.16);
             box-shadow: 0 0 15px var(--cyan-glow);
         }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            background: rgba(4, 14, 26, 0.85);
+            border: 1px solid var(--border);
+            color: var(--cyan);
+            padding: 9px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input::placeholder { color: rgba(125, 211, 252, 0.45); }
+        .search-input:focus { border-color: var(--cyan); box-shadow: 0 0 15px var(--cyan-glow); }
 
         .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
 
@@ -421,6 +446,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
         .pdf-modal-title { color: var(--cyan); font-size: 0.9rem; font-weight: bold; }
         .pdf-close-btn {
@@ -431,79 +457,19 @@
             font-family: 'JetBrains Mono', monospace;
             cursor: pointer;
             font-weight: bold;
+            white-space: nowrap;
         }
         .pdf-close-btn:hover { background: var(--red); color: #fff; }
         .pdf-viewer-frame { flex: 1; width: 100%; border: none; background: #080a0f; }
-         /* 1. АНИМАЦИЯ ВКЛЮЧЕНИЯ ЭКРАНА (CRT TURN-ON) */
-        .tablet-screen {
-            animation: crt-power-on 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-        }
 
-        @keyframes crt-power-on {
-            0% {
-                transform: scaleY(0.005) scaleX(0.2);
-                filter: brightness(4);
-                opacity: 0;
-            }
-            40% {
-                transform: scaleY(0.005) scaleX(1);
-                filter: brightness(3);
-                opacity: 1;
-            }
-            100% {
-                transform: scaleY(1) scaleX(1);
-                filter: brightness(1);
-                opacity: 1;
-            }
-        }
-
-        /* 2. ЖИВЫЕ ЧАСЫ В ШАПКЕ */
-        .sys-clock {
-            font-size: 0.72rem;
-            color: #bae6fd;
-            background: rgba(0, 240, 255, 0.08);
-            border: 1px solid rgba(0, 240, 255, 0.25);
-            padding: 4px 10px;
-            letter-spacing: 1px;
-        }
-
-        /* 3. СТРОКА ПОИСКА В ПАНЕЛИ ФИЛЬТРОВ */
-        .search-input {
-            flex: 1;
-            min-width: 240px;
-            background: rgba(4, 14, 26, 0.85);
-            border: 1px solid var(--border);
-            color: var(--cyan);
-            padding: 9px 14px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            outline: none;
-            transition: 0.2s;
-        }
-
-        .search-input::placeholder {
-            color: rgba(125, 211, 252, 0.45);
-        }
-
-        .search-input:focus {
-            border-color: var(--cyan);
-            box-shadow: 0 0 15px var(--cyan-glow);
-        }   
-        /* ================= 1. БОЕВОЙ КРАСНЫЙ РЕЖИМ «ОМЕГА» ================= */
-        body.omega-mode .tablet-container {
-            filter: drop-shadow(0 0 32px rgba(255, 30, 66, 0.35));
-        }
-        body.omega-mode .status-led {
-            background: #ff1e42;
-            box-shadow: 0 0 12px #ff1e42;
-        }
+        /* Боевой режим Омега */
+        body.omega-mode .tablet-container { filter: drop-shadow(0 0 32px rgba(255, 30, 66, 0.35)); }
+        body.omega-mode .status-led { background: #ff1e42; box-shadow: 0 0 12px #ff1e42; }
         body.omega-mode .tablet-screen {
             background: radial-gradient(circle at center, rgba(220, 20, 50, 0.2) 0%, rgba(110, 10, 25, 0.38) 100%);
             box-shadow: inset 0 0 50px rgba(25, 0, 5, 0.9), inset 0 0 20px rgba(255, 30, 66, 0.3);
         }
-        body.omega-mode .blue-logo-tint {
-            filter: brightness(0) invert(1) sepia(1) saturate(6) hue-rotate(315deg) drop-shadow(0 0 12px rgba(255, 30, 66, 0.9));
-        }
+        body.omega-mode .blue-logo-tint { filter: brightness(0) invert(1) sepia(1) saturate(6) hue-rotate(315deg) drop-shadow(0 0 12px rgba(255, 30, 66, 0.9)); }
         body.omega-mode .screen-corners {
             background:
                 linear-gradient(to right, rgba(255, 30, 66, 0.7) 2px, transparent 2px) 0 0,
@@ -517,12 +483,8 @@
             background-repeat: no-repeat;
             background-size: 16px 16px;
         }
-        body.omega-mode .top-bar {
-            background: rgba(24, 4, 8, 0.88);
-            border-bottom-color: rgba(255, 30, 66, 0.5);
-        }
-        body.omega-mode .hero-terminal,
-        body.omega-mode .dossier-card {
+        body.omega-mode .top-bar { background: rgba(24, 4, 8, 0.88); border-bottom-color: rgba(255, 30, 66, 0.5); }
+        body.omega-mode .hero-terminal, body.omega-mode .dossier-card {
             background: rgba(34, 6, 12, 0.72);
             border-color: rgba(255, 30, 66, 0.3);
         }
@@ -532,13 +494,9 @@
             border-color: #ff1e42;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 22px rgba(255, 30, 66, 0.25);
         }
-        body.omega-mode .faction-tag,
-        body.omega-mode .link-status,
-        body.omega-mode .site-sub { color: #ff8fa3; }
-        body.omega-mode .hud-dot { background: #ff1e42; box-shadow: 0 0 8px #ff1e42; }
+        body.omega-mode .faction-tag, body.omega-mode .site-sub { color: #ff8fa3; }
         body.omega-mode .tablet-scroll-area::-webkit-scrollbar-thumb { background: rgba(255, 30, 66, 0.55); }
 
-        /* КНОПКА ПЕРЕКЛЮЧЕНИЯ СПЕКТРА И СЧЕТЧИК ПРОГРЕССА */
         .spectrum-btn {
             background: rgba(0, 240, 255, 0.12);
             border: 1px solid var(--cyan);
@@ -568,7 +526,6 @@
             letter-spacing: 1px;
         }
 
-        /* ================= 2. БЕГУЩАЯ СТРОКА РАДИОПЕРЕХВАТОВ ================= */
         .radio-ticker {
             background: rgba(2, 10, 18, 0.85);
             border-bottom: 1px solid rgba(0, 240, 255, 0.25);
@@ -586,11 +543,7 @@
             border-bottom-color: rgba(255, 30, 66, 0.35);
             color: #fda4af;
         }
-        .radio-track {
-            display: inline-block;
-            padding-left: 100%;
-            animation: ticker-scroll 42s linear infinite;
-        }
+        .radio-track { display: inline-block; padding-left: 100%; animation: ticker-scroll 42s linear infinite; }
         .radio-ticker:hover .radio-track { animation-play-state: paused; }
         .radio-tag { color: var(--red); font-weight: bold; margin-right: 6px; }
         .radio-sep { color: var(--amber); margin: 0 24px; }
@@ -600,10 +553,7 @@
             100% { transform: translateX(-100%); }
         }
 
-        /* ================= 3. ШТАМП «ПРОСМОТРЕНО» НА КАРТОЧКЕ ================= */
-        .dossier-card.viewed-card {
-            border-color: rgba(16, 185, 129, 0.45);
-        }
+        .dossier-card.viewed-card { border-color: rgba(16, 185, 129, 0.45); }
         .viewed-stamp {
             display: inline-block;
             margin-top: 8px;
@@ -617,7 +567,269 @@
             text-transform: uppercase;
         }
 
-</style>
+        /* ================= ИНТЕРАКТИВНАЯ ДОСКА СВЯЗЕЙ (50_qiiiu.html) ================= */
+        #boardModal {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 18;
+            flex-direction: column;
+            background: var(--bg-board);
+            color: #e5e7eb;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        #boardModal.open { display: flex; }
+
+        .board-font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        .board-top-panel {
+            background: rgba(17, 19, 23, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            z-index: 25;
+            flex-shrink: 0;
+        }
+
+        .board-faction-bar {
+            background: rgba(22, 25, 31, 0.92);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            z-index: 22;
+            flex-shrink: 0;
+        }
+
+        .faction-chip {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+        .faction-chip.active {
+            outline: 2px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.18) !important;
+            color: #fff !important;
+        }
+
+        .board-stage-wrap {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #board-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+            background-color: #131518;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(38, 43, 52, 0.45) 0%, rgba(14, 16, 19, 0.96) 100%),
+                linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+                linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+            background-size: 100% 100%, 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+            touch-action: none;
+        }
+        #board-viewport:active { cursor: grabbing; }
+
+        #board-world {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3400px;
+            height: 2300px;
+            transform-origin: 0 0;
+            will-change: transform;
+        }
+
+        .board-sector-zone {
+            position: absolute;
+            border-radius: 16px;
+            border-width: 1px;
+            border-style: dashed;
+            pointer-events: none;
+            padding: 14px;
+        }
+
+        #edges-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3400px;
+            height: 2300px;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .edge-hit { pointer-events: stroke; cursor: pointer; }
+        .edge-path { transition: stroke-opacity 0.2s ease, stroke-width 0.2s ease; }
+        .edge-label-bg { pointer-events: all; cursor: pointer; }
+
+        .lore-card {
+            position: absolute;
+            width: 272px;
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(165deg, rgba(30, 33, 39, 0.96) 0%, rgba(21, 23, 28, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            cursor: grab;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.25s ease, transform 0.15s ease;
+            z-index: 10;
+        }
+        .lore-card:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            z-index: 25;
+        }
+        .lore-card.dragging {
+            cursor: grabbing;
+            z-index: 50;
+            box-shadow: 0 26px 55px rgba(0, 0, 0, 0.85);
+            transform: scale(1.02);
+        }
+        .lore-card.selected {
+            z-index: 30;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), 0 20px 45px rgba(0, 0, 0, 0.75);
+        }
+        .lore-card.dimmed { opacity: 0.22; }
+        .lore-card.highlighted { opacity: 1; border-color: rgba(255, 255, 255, 0.38); }
+
+        .pin-head {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 9999px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.75), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(0, 0, 0, 0.5);
+            z-index: 5;
+        }
+
+        .board-controls-bar {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            z-index: 25;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .board-floating-box {
+            background: rgba(17, 19, 23, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 8px 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        }
+
+        #dossier-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 410px;
+            background: rgba(18, 21, 27, 0.97);
+            backdrop-filter: blur(12px);
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 35;
+            transform: translateX(100%);
+            transition: transform 0.28s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -12px 0 36px rgba(0, 0, 0, 0.75);
+        }
+        #dossier-panel.open { transform: translateX(0); }
+
+        .board-submodal {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 45;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .board-submodal.open { display: flex; }
+
+        .board-input, .board-select, .board-textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            padding: 7px 10px;
+            color: #f3f4f6;
+            font-size: 12px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+        .board-input:focus, .board-select:focus, .board-textarea:focus {
+            border-color: #f59e0b;
+        }
+
+        .board-btn {
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.15s;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            color: #e5e7eb;
+        }
+        .board-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 17, 21, 0.6); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(107, 114, 128, 0.45); border-radius: 999px; }
+        .selectable-text { user-select: text; }
+
+        #toast-msg {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            z-index: 50;
+            background: #111827;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #fde68a;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        #toast-msg.visible { opacity: 1; }
+    </style>
 </head>
 <body>
 
@@ -645,18 +857,18 @@
                     </div>
                 </div>
                 <div class="header-right">
-                    <span class="progress-counter" id="readCounter">ИЗУЧЕНО: 0 / 18</span>
+                    <button class="spectrum-btn" onclick="openBoardModal()">🕸 ДОСКА СВЯЗЕЙ (АА-50 / QIIIu)</button>
+                    <span class="progress-counter" id="readCounter">ИЗУЧЕНО: 0 / 28</span>
                     <button class="spectrum-btn" id="spectrumToggle" onclick="toggleSpectrum()">[ СПЕКТР: СТАНДАРТ ]</button>
                     <span class="sys-clock" id="sysClock">00:00:00</span>
                     <div class="access-badge">ДОПУСК: УРОВЕНЬ «ОМЕГА»</div>
                 </div>
-
             </header>
 
             <div class="tablet-scroll-area">
-            <!-- БЕГУЩАЯ СТРОКА РАДИОПЕРЕХВАТОВ L.a.S -->
-            <div class="radio-ticker">
-                <div class="radio-track" style="animation-duration: 195s;">
+                <!-- БЕГУЩАЯ СТРОКА РАДИОПЕРЕХВАТОВ L.a.S -->
+                <div class="radio-ticker">
+                    <div class="radio-track" style="animation-duration: 190s;">
                     <span class="radio-tag">[ПЕРЕХВАТ // ЧАСТОТА ТОС]:</span> «Борту-7! Мне плевать на его давление, колите Трою адреналин! Нам нужен устный отчет о зачистке Второго сектора прямо сейчас!»
                     <span class="radio-sep">///</span>
                     <span class="radio-tag">[ВЗЛОМ ЭФИРА // НЕИЗВЕСТНЫЙ]:</span> ЛаС убивает своих. Думайте.
@@ -728,25 +940,50 @@
                     <span class="radio-tag">[ИНСПЕКЦИЯ БРОНИ // ЭКЗОСКЕЛЕТ «МОЛОХ»]:</span> Вместо починки плазменных когтей «Игнис» пилот вырезал всю электронику и прикрутил три титановых ножа на соплях. При пиковых нагрузках броня бьёт током самого хозяина. Надёжно, как швейцарские часы!
                     <span class="radio-sep">///</span>
                     <span class="radio-tag">[ПСИ-ЧАСТОТА «БАСТИОНА»]:</span> «Шум, шум, шум, глас, шепот... Ты сплавлен, сшит из нас. Такт, такт, шов, откат... И нет покоя тем, кто глух...»
+                    </div>
                 </div>
-            </div>
+
                 <div class="container">
                     <div class="hero-terminal">
                         <h2>БАЗА ДАННЫХ ИНЦИДЕНТОВ И ОПЕРАТИВНИКОВ</h2>
                         <p>
-                            Архив содержит полные биографии ключевых фигурантов катастрофы на АЭС «Менрондия-1», утечки штамма АА-50, 
-                            операций ЧВК «Atlantis», подразделения S.H.F. и карательных групп «L.a.S». Выберите файл для изучения.
+                            Архив содержит полные биографии ключевых фигурантов катастрофы на АЭС «Менрондия-1», утечки штамма АА-50,
+                            операций ЧВК «Atlantis», подразделения S.H.F. и карательных групп «L.a.S». Выберите файл или откройте интерактивную доску связей.
                         </p>
                     </div>
 
                     <div class="filter-bar">
-                        <button class="filter-btn active" onclick="filterCards('all', this)">[ ВСЕ ФАЙЛЫ (27) ]</button>
+                        <button class="filter-btn active" onclick="filterCards('all', this)">[ ВСЕ ФАЙЛЫ (28) ]</button>
                         <button class="filter-btn" onclick="filterCards('character', this)">[ ЛИЧНЫЕ ДЕЛА / КВЕНТЫ ]</button>
                         <button class="filter-btn" onclick="filterCards('lore', this)">[ СЕКРЕТНЫЕ АРХИВЫ И ЛОР ]</button>
+                        <button class="filter-btn" onclick="openBoardModal()">[ 🕸 ДОСКА СВЯЗЕЙ ]</button>
                         <input type="text" id="archiveSearch" class="search-input" placeholder="> ПОИСК ПО БАЗЕ (ИМЯ, СЕКТОР, АА-50)..." oninput="applyFilters()">
                     </div>
 
                     <div class="cards-grid" id="cardsGrid">
+
+                        <!-- КАРТОЧКА 0 (ИНТЕГРАЦИЯ ДОСКИ СВЯЗЕЙ) -->
+                        <div class="dossier-card interactive-highlight" data-category="lore">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="faction-tag">АРХИВ РАЗВЕДКИ // ИНТЕРАКТИВНАЯ СХЕМА</span>
+                                    <span class="status-pill status-lore">21 УЗЕЛ • 42 НИТИ</span>
+                                </div>
+                                <div class="card-title">ДОСКА СВЯЗЕЙ: АА-50 — АЭС — QIIIu</div>
+                                <div class="card-alias">Визуальная карта фракций, операций, предательств и целей «ЛаС»</div>
+                                <p class="card-desc">
+                                    Интерактивная тактическая доска со всеми персонажами, локациями и ЧВК (S.H.F., Atlantis, RAID, MGF, Task Force Berserk / А.Р.Т., ЛаС).
+                                    Поддерживает перетаскивание карточек, фильтрацию по фракциям и нитям, добавление узлов/связей и просмотр досье.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="card-specs">
+                                    <span><strong>Формат:</strong> Интерактивный граф связей + Досье</span>
+                                    <span><strong>Сохранение:</strong> Локальное состояние и ручной сброс схемы</span>
+                                </div>
+                                <button class="open-btn red-btn" onclick="openBoardModal(this)">🕸 ОТКРЫТЬ ДОСКУ СВЯЗЕЙ</button>
+                            </div>
+                        </div>
 
                         <!-- КАРТОЧКА 1 -->
                         <div class="dossier-card interactive-highlight" data-category="character">
@@ -758,7 +995,7 @@
                                 <div class="card-title">ОПЕРАТИВНИК «КЕДР»</div>
                                 <div class="card-alias">Дезертир • Спин-офф: Поверхность Менрондии</div>
                                 <p class="card-desc">
-                                    Боец ликвидационного отряда L.a.S, брошенный под завалами после активации «Кода Магнум». 
+                                    Боец ликвидационного отряда L.a.S, брошенный под завалами после активации «Кода Магнум».
                                     Выжил со сгоревшим HUD-окуляром, вскрыл след ЧВК «Atlantis» и патогена АА-50, но был выслежен своими у спуска в подземку.
                                 </p>
                             </div>
@@ -781,7 +1018,7 @@
                                 <div class="card-title">КАЙДЕН ХАРРИНГТОН</div>
                                 <div class="card-alias">Зам. главы «Ориона» • Научный руководитель QIllu</div>
                                 <p class="card-desc">
-                                    Гениальный биоинженер и робототехник. Создатель смертельного штамма АА-50 («Запертое сознание»), 
+                                    Гениальный биоинженер и робототехник. Создатель смертельного штамма АА-50 («Запертое сознание»),
                                     ПСИ-планшетов и плазменных когтей «Игнис». После нейро-блокировки S.H.F. улетел на станцию QIllu с синдромом Капгра и паракузией.
                                 </p>
                             </div>
@@ -807,7 +1044,7 @@
                                 <div class="card-title">СЕРГЕЙ ДОЛОРОФФ</div>
                                 <div class="card-alias">Сотрудник №231 «Трой» • Глава СБ станции QIllu</div>
                                 <p class="card-desc">
-                                    Ветеран адской зачистки Второго сектора АЭС Менрондии. Завладел чертежами «Игниса», 
+                                    Ветеран адской зачистки Второго сектора АЭС Менрондии. Завладел чертежами «Игниса»,
                                     в одиночку уничтожил отряд Россландии в экзоскелете «Молох» с белыми титановыми когтями. Страдает амнезией, ПТСР и садизмом.
                                 </p>
                             </div>
@@ -830,7 +1067,7 @@
                                 <div class="card-title">ДОСЬЕ ЧВК «L.a.S» И КОД МАГНУМ</div>
                                 <div class="card-alias">Liquidation and Security Hypomnesiacs</div>
                                 <p class="card-desc">
-                                    Боевое распоряжение № 30-09/МР об уничтожении АЭС «Менрондия-1», протокол стирания памяти (Hypomnesia), 
+                                    Боевое распоряжение № 30-09/МР об уничтожении АЭС «Менрондия-1», протокол стирания памяти (Hypomnesia),
                                     сводки зачистки и список четырех выживших свидетелей (Спайдер, Фишер, Харрингтон, Долорофф).
                                 </p>
                             </div>
@@ -853,7 +1090,7 @@
                                 <div class="card-title">СВОД ИНФОРМАЦИИ: РЕГИОНЫ И ЧВК</div>
                                 <div class="card-alias">Менрондия • Россландия • Айрландия • RAID • S.H.F.</div>
                                 <p class="card-desc">
-                                    Полная история конфликта вокруг АЭС 2030 года, устройство армий MGF и RIF, история создания 
+                                    Полная история конфликта вокруг АЭС 2030 года, устройство армий MGF и RIF, история создания
                                     PMC «Atlantis», теневой корпорации S.H.F. и отряда RAID Командира.
                                 </p>
                             </div>
@@ -876,7 +1113,7 @@
                                 <div class="card-title">КРИСТОФЕР «СПАЙДЕР» БОРИСОВ</div>
                                 <div class="card-alias">Разведчик Сектора-02 • Механик армии Россландии</div>
                                 <p class="card-desc">
-                                    Шестнадцатилетний разведчик RAID с прибором оптической невидимости, прошедший ад Сектора-02, 
+                                    Шестнадцатилетний разведчик RAID с прибором оптической невидимости, прошедший ад Сектора-02,
                                     сделку между S.H.F. и «Атлантисом» и схватку с обезумевшим Долороффом ради спасения агента Карлоса Фишера.
                                 </p>
                             </div>
@@ -899,7 +1136,7 @@
                                 <div class="card-title">МОРФОЛОГИЯ ШТАММА АА-50</div>
                                 <div class="card-alias">Феномен «Запертого сознания» • Реестр мутаций</div>
                                 <p class="card-desc">
-                                    Сводный оперативно-тактический отчет по вирусу АА-50: механизм блокировки синапсов, 
+                                    Сводный оперативно-тактический отчет по вирусу АА-50: механизм блокировки синапсов,
                                     контролируемые CI-субъекты и досье высших мутантов (Гилберт, Капитан, Михаил).
                                 </p>
                             </div>
@@ -911,6 +1148,7 @@
                                 <button class="open-btn red-btn" onclick="openPdfModal('ПРОТОКОЛ АА-50 // МОРФОЛОГИЯ И РЕЕСТР БИОУГРОЗ', 'aa50.pdf')">☣ ОТКРЫТЬ ОТЧЕТ ПО ВИРУСУ</button>
                             </div>
                         </div>
+
                         <!-- КАРТОЧКА 8 -->
                         <div class="dossier-card" data-category="lore">
                             <div>
@@ -921,7 +1159,7 @@
                                 <div class="card-title">УВЕДОМЛЕНИЕ ДЛЯ ПЕРСОНАЛА MGF</div>
                                 <div class="card-alias">Контрольно-пропускной режим • Изоляция RIF</div>
                                 <p class="card-desc">
-                                    Строгий приказ командования для дежурных на КПП: категорически запретить допуск бойцов RIF 
+                                    Строгий приказ командования для дежурных на КПП: категорически запретить допуск бойцов RIF
                                     в периметр объекта, несмотря на их попытки продвигать свой канал на WorldVIEW.
                                 </p>
                             </div>
@@ -944,7 +1182,7 @@
                                 <div class="card-title">ОТЧЁТ ОБ ИССЛЕДОВАНИИ А 88</div>
                                 <div class="card-alias">Радиационные тесты субъектов со штаммом АА-50</div>
                                 <p class="card-desc">
-                                    Результаты воздействия экстремальных доз радиации на зараженных АА-50: гипертрофия костной и мышечной тканей, 
+                                    Результаты воздействия экстремальных доз радиации на зараженных АА-50: гипертрофия костной и мышечной тканей,
                                     растворение эпидермиса, вспышки ярости и экстренная остановка опытов из-за угрозы персоналу.
                                 </p>
                             </div>
@@ -967,7 +1205,7 @@
                                 <div class="card-title">ПОЛЕВОЕ ОБСЛЕДОВАНИЕ: КАПРАЛ КАМПОС</div>
                                 <div class="card-alias">Анализ гибели отряда • Неизвестный мутант</div>
                                 <p class="card-desc">
-                                    Вскрытие тел бойцов, уничтоженных на электростанции за 12 минут. Колотые раны от гигантских когтей 
+                                    Вскрытие тел бойцов, уничтоженных на электростанции за 12 минут. Колотые раны от гигантских когтей
                                     и следы тройных челюстей указывают на появление смертоносного существа-гибрида «Капитана».
                                 </p>
                             </div>
@@ -990,7 +1228,7 @@
                                 <div class="card-title">ЗАЯВКА ENG-6C-031: СБОЙ МОДУЛЯ 6С</div>
                                 <div class="card-alias">Переписка Джейса Холдера • Потеря биообразцов</div>
                                 <p class="card-desc">
-                                    Перехваченное письмо руководителя исследовательской лаборатории Джейса Холдера о третьем за неделю 
+                                    Перехваченное письмо руководителя исследовательской лаборатории Джейса Холдера о третьем за неделю
                                     скачке напряжения: холодильный модуль 6С вышел из строя, все хранившиеся образцы уничтожены.
                                 </p>
                             </div>
@@ -1002,6 +1240,7 @@
                                 <button class="open-btn" onclick="openPdfModal('ЗАЯВКА ENG-6C-031 // НЕИСПРАВНОСТЬ СКЛАДСКОГО МОДУЛЯ', 'sklad.pdf')">⚡ ОТКРЫТЬ ПЕРЕПИСКУ ХОЛДЕРА</button>
                             </div>
                         </div>
+
                         <!-- КАРТОЧКА 12 -->
                         <div class="dossier-card" data-category="lore">
                             <div>
@@ -1012,7 +1251,7 @@
                                 <div class="card-title">МЕДИЦИНСКИЙ ОТЧЁТ R1F</div>
                                 <div class="card-alias">Сводка потерь совместной операции RIF и RAID</div>
                                 <p class="card-desc">
-                                    Список тяжелораненых бойцов штрафбата и сапёров на экстренную эвакуацию БТР (Петро, Дмитрий, Элиас, 
+                                    Список тяжелораненых бойцов штрафбата и сапёров на экстренную эвакуацию БТР (Петро, Дмитрий, Элиас,
                                     Стефан, Лазарь и Редрик после ампутации укушенной руки). Из 50 солдат в строю осталось 37.
                                 </p>
                             </div>
@@ -1035,7 +1274,7 @@
                                 <div class="card-title">ОТЧЁТ ОБ ИССЛЕДОВАНИИ АА 2150</div>
                                 <div class="card-alias">Влияние холода и радиации на патоген АА-50</div>
                                 <p class="card-desc">
-                                    Опыты показали, что слабые штаммы вируса погибают зимой, но при облучении АА-50 мутирует, 
+                                    Опыты показали, что слабые штаммы вируса погибают зимой, но при облучении АА-50 мутирует,
                                     заражает среду вдвое быстрее и вызывает у носителей костные наросты, вспышки ярости и выброс адреналина.
                                 </p>
                             </div>
@@ -1058,7 +1297,7 @@
                                 <div class="card-title">ДОБРО ПОЖАЛОВАТЬ НА АЭС (1989)</div>
                                 <div class="card-alias">Вводный кодексный документ • Закон о «Зеленой энергии»</div>
                                 <p class="card-desc">
-                                    Официальная приветственная памятка для сотрудников атомной электростанции в Менро, основанной 
+                                    Официальная приветственная памятка для сотрудников атомной электростанции в Менро, основанной
                                     в 1989 году администрацией Оливейры для обеспечения региона чистой и стабильной энергией.
                                 </p>
                             </div>
@@ -1081,7 +1320,7 @@
                                 <div class="card-title">ДЕЛО 1100: ДЕТОНАЦИЯ В СЕКТОРЕ 2</div>
                                 <div class="card-alias">Взрыв на АЭС (11.03.3000) • Лукаш Добковски</div>
                                 <p class="card-desc">
-                                    Расследование подрыва списанных противотанковых снарядов в Секторе 2. Начальник СБ Лукаш Добковски 
+                                    Расследование подрыва списанных противотанковых снарядов в Секторе 2. Начальник СБ Лукаш Добковски
                                     тяжело ранен из-за срыва предохранителя; командование переходит к его помощнику Рамиресу.
                                 </p>
                             </div>
@@ -1093,6 +1332,7 @@
                                 <button class="open-btn red-btn" onclick="openPdfModal('ОТЧЁТ ПО ДЕЛУ 1100 // ДЕТОНАЦИЯ НА АЭС', '1125.pdf')">💥 ОТКРЫТЬ ОТЧЁТ ПО ДЕЛУ 1100</button>
                             </div>
                         </div>
+
                         <!-- КАРТОЧКА 16 -->
                         <div class="dossier-card" data-category="lore">
                             <div>
@@ -1103,7 +1343,7 @@
                                 <div class="card-title">ПИСЬМО БЛАГОДАРНОСТИ ПРЕЗИДЕНТА</div>
                                 <div class="card-alias">Оценочное письмо персоналу АЭС и объекта</div>
                                 <p class="card-desc">
-                                    Официальная благодарность от имени Президента страны сотрудникам электростанции за их работу 
+                                    Официальная благодарность от имени Президента страны сотрудникам электростанции за их работу
                                     по сдерживанию и подавлению вирусной эпидемии ради спасения населения.
                                 </p>
                             </div>
@@ -1126,7 +1366,7 @@
                                 <div class="card-title">ЖУРНАЛ С ОТМЕТКАМИ ОБ УБИЙСТВАХ</div>
                                 <div class="card-alias">Реестр ликвидированных целей и собранных жетонов</div>
                                 <p class="card-desc">
-                                    Личный список подтвержденных ликвидаций и найденных жетонов (включая жетон Гилберта Рибейро, 
+                                    Личный список подтвержденных ликвидаций и найденных жетонов (включая жетон Гилберта Рибейро,
                                     двойное убийство Родольфо Барбосы и добивание раненого Рауля Пэза), переведенный с россландского языка.
                                 </p>
                             </div>
@@ -1149,7 +1389,7 @@
                                 <div class="card-title">ДНЕВНИК ИНЖЕНЕРА: ЗАПИСЬ 47</div>
                                 <div class="card-alias">Владимир Бжочвенич • Эвакуация и поиск антидота</div>
                                 <p class="card-desc">
-                                    Личная запись инженера из Россландии о необходимости создать антидот, недоверии к менронийцам, 
+                                    Личная запись инженера из Россландии о необходимости создать антидот, недоверии к менронийцам,
                                     желающим превратить вирус в оружие, и планах прорваться на БТР со Львом к командиру.
                                 </p>
                             </div>
@@ -1161,7 +1401,8 @@
                                 <button class="open-btn" onclick="openPdfModal('ДНЕВНИК ИНЖЕНЕРА // ВЛАДИМИР БЖОЧВЕНИЧ (ЗАПИСЬ 47)', 'vladimir.pdf')">📓 ОТКРЫТЬ ДНЕВНИК ИНЖЕНЕРА</button>
                             </div>
                         </div>
-                                                <!-- КАРТОЧКА 19 -->
+
+                        <!-- КАРТОЧКА 19 -->
                         <div class="dossier-card interactive-highlight" data-category="lore">
                             <div>
                                 <div class="card-top-meta">
@@ -1171,7 +1412,7 @@
                                 <div class="card-title">СРОЧНАЯ ЗАДАЧА: РЕАКТОР 4</div>
                                 <div class="card-alias">Старший научный сотрудник Дуарт • Разгерметизация</div>
                                 <p class="card-desc">
-                                    Экстренный вызов специалистов по опасным отходам в зал Реактора 4: прорыв заражённых привёл 
+                                    Экстренный вызов специалистов по опасным отходам в зал Реактора 4: прорыв заражённых привёл
                                     к повреждению трубопровода и разливу радиоактивной воды, вызывающей мутации.
                                 </p>
                             </div>
@@ -1194,7 +1435,7 @@
                                 <div class="card-title">ПИСЬМО ОТЧАЯНИЯ</div>
                                 <div class="card-alias">Последний выживший • Оборона Сектора-2</div>
                                 <p class="card-desc">
-                                    Записка бойца после прорыва первой линии обороны: отряд ценой тяжёлых потерь увёл группу 
+                                    Записка бойца после прорыва первой линии обороны: отряд ценой тяжёлых потерь увёл группу
                                     исследователей в Сектор-2 и сдерживает орду на лестнице в ожидании подкрепления.
                                 </p>
                             </div>
@@ -1217,7 +1458,7 @@
                                 <div class="card-title">ДНЕВНИК РЯДОВОГО МИГЕЛЯ</div>
                                 <div class="card-alias">Мнение об оперативнике Гилберте из MGF</div>
                                 <p class="card-desc">
-                                    Запись солдата перед отправкой на зачистку взорванной электростанции: впечатления от угрюмого 
+                                    Запись солдата перед отправкой на зачистку взорванной электростанции: впечатления от угрюмого
                                     и странного бойца MGF Гилберта и его более спокойного командира.
                                 </p>
                             </div>
@@ -1240,7 +1481,7 @@
                                 <div class="card-title">ТРЕБОВАНИЯ ПО ВЫПОЛНЕНИЮ ПРОЦЕДУР</div>
                                 <div class="card-alias">Инструкция по безопасности и передаче смен</div>
                                 <p class="card-desc">
-                                    Обязательный регламент для персонала электростанции: проверка экипировки, немедленные доклады 
+                                    Обязательный регламент для персонала электростанции: проверка экипировки, немедленные доклады
                                     о сбоях связи, раненых и аномалиях, а также отчётность при смене дежурства.
                                 </p>
                             </div>
@@ -1263,7 +1504,7 @@
                                 <div class="card-title">ПРОПАВШИЕ БОЕПРИПАСЫ</div>
                                 <div class="card-alias">Отчёт И. К. Амбросио • Приказ начальника Рамиреса</div>
                                 <p class="card-desc">
-                                    Аудит поставок вооружения для АЭС и лаборатории выявил критическую недостачу стволов и патронов. 
+                                    Аудит поставок вооружения для АЭС и лаборатории выявил критическую недостачу стволов и патронов.
                                     Из-за нехватки оружия начальник Рамирес разрешил обороняться пожарными топорами.
                                 </p>
                             </div>
@@ -1275,6 +1516,7 @@
                                 <button class="open-btn" onclick="openPdfModal('СНАБЖЕНИЕ АЭС // СПИСОК ПРОПАВШИХ БОЕПРИПАСОВ', 'boepripas.pdf')">📦 ОТКРЫТЬ СВОДКУ ПОСТАВОК</button>
                             </div>
                         </div>
+
                         <!-- КАРТОЧКА 24 -->
                         <div class="dossier-card interactive-highlight" data-category="character">
                             <div>
@@ -1285,7 +1527,7 @@
                                 <div class="card-title">ПИСЬМО РЯДОВОГО ЭСПИНОСЫ</div>
                                 <div class="card-alias">Рядовой Дэви Эспиноса • Предупреждение штабу</div>
                                 <p class="card-desc">
-                                    Предсмертное послание из заваленных кровью тоннелей: офицеры мертвы, пули и гранаты не берут 
+                                    Предсмертное послание из заваленных кровью тоннелей: офицеры мертвы, пули и гранаты не берут
                                     существ из темноты. Автор умоляет командование не присылать подкрепление и не искать отряд.
                                 </p>
                             </div>
@@ -1308,7 +1550,7 @@
                                 <div class="card-title">ПОСЛЕДНЕЕ ПРОЩАНИЕ</div>
                                 <div class="card-alias">Неизвестный боец • Гибель напарника Калеба</div>
                                 <p class="card-desc">
-                                    Запись бойца, оставшегося без патронов в запертой комнате после того, как он в панике бросил 
+                                    Запись бойца, оставшегося без патронов в запертой комнате после того, как он в панике бросил
                                     раненого друга Калеба на растерзание твари. Автор ранен в плечо и чувствует начало мутации.
                                 </p>
                             </div>
@@ -1331,7 +1573,7 @@
                                 <div class="card-title">ПЕРЕПИСКА СЕМЬИ ТЕЙЛОР</div>
                                 <div class="card-alias">Генерал Тейлор ↔ Рядовой Кайл Тейлор</div>
                                 <p class="card-desc">
-                                    Личные письма отца и сына: генерал пытается в обход командования уволить Кайла и вывезти из зоны 
+                                    Личные письма отца и сына: генерал пытается в обход командования уволить Кайла и вывезти из зоны
                                     «биологического кошмара», но рядовой наотрез отказывается бросать друзей из учебного лагеря.
                                 </p>
                             </div>
@@ -1354,7 +1596,7 @@
                                 <div class="card-title">ОТЧЁТ О ПОДСОБНЫХ ПОМЕЩЕНИЯХ</div>
                                 <div class="card-alias">Сержант Сиерра • Зона дезактивации</div>
                                 <p class="card-desc">
-                                    После подрыва стены вестибюля штурмовая группа нашла на складе чужое лабораторное оборудование 
+                                    После подрыва стены вестибюля штурмовая группа нашла на складе чужое лабораторное оборудование
                                     и иностранное оружие S.H.F. В конце рапорта оставлено предупреждение не заходить в душевые.
                                 </p>
                             </div>
@@ -1367,7 +1609,6 @@
                             </div>
                         </div>
 
-
                     </div>
                 </div>
 
@@ -1375,6 +1616,219 @@
                     UNION OF DISTRICTS • SUPREME COUNCIL // L.a.S ARCHIVE SYSTEM // ALL RIGHTS RESERVED
                 </footer>
             </div>
+
+            <!-- ИНТЕРАКТИВНЫЙ МОДУЛЬ ДОСКИ СВЯЗЕЙ -->
+            <div id="boardModal">
+                <div class="board-top-panel">
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:7px; background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.4); padding:4px 10px; border-radius:8px;">
+                            <span style="width:8px; height:8px; border-radius:50%; background:#ef4444; display:inline-block;"></span>
+                            <span class="board-font-mono" style="font-size:11px; font-weight:700; color:#fca5a5;">АРХИВ // СЕТЬ АА-50</span>
+                        </div>
+                        <span style="font-size:12px; font-weight:600; color:#f3f4f6;">Доска связей: АЭС «Менрондия-1» → QIIIu</span>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                        <input id="board-search-input" type="text" placeholder="Поиск по доске..."
+                            style="width:165px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.16); border-radius:8px; padding:5px 10px; font-size:12px; color:#f3f4f6; outline:none;" />
+
+                        <select id="board-edge-type-filter"
+                            style="background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.16); border-radius:8px; padding:5px 8px; font-size:12px; color:#e5e7eb; outline:none;">
+                            <option value="all">Все нити связей</option>
+                            <option value="hostile">Красные: Вражда / Охота</option>
+                            <option value="ally">Синие: Союз / Спасение</option>
+                            <option value="secret">Жёлтые: Тайны / Технологии</option>
+                        </select>
+
+                        <button id="btn-open-add-node" class="board-btn" style="background:rgba(16,185,129,0.2); border-color:rgba(16,185,129,0.45); color:#a7f3d0;">+ Узел</button>
+                        <button id="btn-open-add-edge" class="board-btn" style="background:rgba(14,165,233,0.2); border-color:rgba(14,165,233,0.45); color:#bae6fd;">+ Нить</button>
+                        <button id="btn-reset-layout" class="board-btn">Сброс схемы</button>
+                        <button class="pdf-close-btn" onclick="closeBoardModal()">[ ESC / В АРХИВ ]</button>
+                    </div>
+                </div>
+
+                <div class="board-faction-bar custom-scroll" id="board-faction-bar">
+                    <span class="board-font-mono" style="font-size:10px; color:#9ca3af; text-transform:uppercase; margin-right:4px;">Фракции:</span>
+                    <button data-faction="all" class="faction-chip active" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.25);">Все (21)</button>
+                    <button data-faction="shf" class="faction-chip" style="background:rgba(49,46,129,0.55); color:#c7d2fe; border:1px solid rgba(99,102,241,0.4);">ЧВК «S.H.F.» / Орион</button>
+                    <button data-faction="atlantis" class="faction-chip" style="background:rgba(19,78,74,0.55); color:#99f6e4; border:1px solid rgba(45,212,191,0.4);">ЧВК «Atlantis» / ТОС</button>
+                    <button data-faction="ross" class="faction-chip" style="background:rgba(136,19,55,0.55); color:#fecdd3; border:1px solid rgba(244,63,94,0.4);">Россландия (RIF)</button>
+                    <button data-faction="pmc_raid" class="faction-chip" style="background:rgba(124,45,18,0.6); color:#fed7aa; border:1px solid rgba(249,115,22,0.45);">ЧВК «RAID»</button>
+                    <button data-faction="menro" class="faction-chip" style="background:rgba(120,53,15,0.55); color:#fde68a; border:1px solid rgba(245,158,11,0.4);">Менрондия / АЭС</button>
+                    <button data-faction="pmc_mgf" class="faction-chip" style="background:rgba(54,83,20,0.55); color:#d9f99d; border:1px solid rgba(163,230,53,0.4);">MGF (ВС Менрондии)</button>
+                    <button data-faction="pmc_tfb_art" class="faction-chip" style="background:rgba(22,78,99,0.55); color:#a5f3fc; border:1px solid rgba(34,211,238,0.4);">Task Force Berserk / А.Р.Т.</button>
+                    <button data-faction="las" class="faction-chip" style="background:rgba(30,41,59,0.8); color:#e2e8f0; border:1px solid rgba(148,163,184,0.4);">ЧВК «ЛаС» / ССР</button>
+                    <button data-faction="bastion_q" class="faction-chip" style="background:rgba(59,7,100,0.55); color:#e9d5ff; border:1px solid rgba(192,132,252,0.4);">Бастион / Станция QIIIu</button>
+                </div>
+
+                <div class="board-stage-wrap">
+                    <main id="board-viewport">
+                        <div id="board-world">
+                            <div class="board-sector-zone" style="left:110px; top:110px; width:720px; height:540px; border-color:rgba(129,140,248,0.18); background:rgba(99,102,241,0.02);">
+                                <span class="board-font-mono" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:rgba(165,180,252,0.42);">СЕКТОР ДОСЬЕ A // ЧВК «S.H.F.» (ОРИОН) &amp; НИИ «БАСТИОН»</span>
+                            </div>
+                            <div class="board-sector-zone" style="left:910px; top:110px; width:1080px; height:610px; border-color:rgba(251,191,36,0.18); background:rgba(245,158,11,0.02);">
+                                <span class="board-font-mono" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:rgba(252,211,77,0.42);">СЕКТОР ДОСЬЕ B // ЭПИЦЕНТР: АЭС «МЕНРОНДИЯ-1» &amp; ВСПЫШКА АА-50</span>
+                            </div>
+                            <div class="board-sector-zone" style="left:2060px; top:110px; width:1120px; height:610px; border-color:rgba(45,212,191,0.18); background:rgba(20,184,166,0.02);">
+                                <span class="board-font-mono" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:rgba(94,234,212,0.42);">СЕКТОР ДОСЬЕ C // ЧВК «ATLANTIS», СТАНЦИЯ QIIIu, ЧВК «RAID» &amp; MGF</span>
+                            </div>
+                            <div class="board-sector-zone" style="left:110px; top:760px; width:1040px; height:640px; border-color:rgba(251,113,133,0.18); background:rgba(244,63,94,0.02);">
+                                <span class="board-font-mono" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:rgba(253,164,175,0.42);">СЕКТОР ДОСЬЕ D // КОНТИНГЕНТ РОССЛАНДИИ (RIF / RAID) &amp; СЕКТОРА 09 / 14</span>
+                            </div>
+                            <div class="board-sector-zone" style="left:1220px; top:780px; width:1960px; height:640px; border-color:rgba(148,163,184,0.18); background:rgba(100,116,139,0.02);">
+                                <span class="board-font-mono" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:rgba(203,213,225,0.42);">СЕКТОР ДОСЬЕ E // ЗАЧИСТКА ЧВК «ЛаС» (ПРОТОКОЛ H-0), СВИДЕТЕЛИ &amp; ОПЕРАТИВНЫЕ ВЕТКИ ЧВК</span>
+                            </div>
+
+                            <svg id="edges-layer" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="arrow-hostile" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                                    </marker>
+                                    <marker id="arrow-ally" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                                    </marker>
+                                    <marker id="arrow-secret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15" />
+                                    </marker>
+                                </defs>
+                                <g id="edges-group"></g>
+                            </svg>
+
+                            <div id="nodes-container"></div>
+                        </div>
+                    </main>
+
+                    <div class="board-controls-bar">
+                        <div class="board-floating-box" style="display:flex; align-items:center; gap:6px;">
+                            <button id="zoom-out" class="board-btn" style="width:28px; height:28px; padding:0;">−</button>
+                            <span id="zoom-level" class="board-font-mono" style="font-size:11px; color:#d1d5db; width:44px; text-align:center;">62%</span>
+                            <button id="zoom-in" class="board-btn" style="width:28px; height:28px; padding:0;">+</button>
+                            <button id="zoom-fit" class="board-btn" style="font-size:11px;">Обзор</button>
+                        </div>
+
+                        <div class="board-floating-box" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:11px; color:#d1d5db;">
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span style="width:14px; height:2px; background:#ef4444; display:inline-block;"></span>Вражда / Охота
+                            </span>
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span style="width:14px; height:2px; background:#38bdf8; display:inline-block;"></span>Союз / Спасение
+                            </span>
+                            <span style="display:inline-flex; align-items:center; gap:6px;">
+                                <span style="width:14px; border-top:2px dashed #facc15; display:inline-block;"></span>Тайна / Технология
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Боковая панель досье на доске -->
+                    <aside id="dossier-panel">
+                        <div style="padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.12); display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+                            <div>
+                                <div id="dossier-badge" class="board-font-mono" style="display:inline-block; font-size:10px; text-transform:uppercase; padding:2px 8px; border-radius:5px; margin-bottom:6px;">ФРАКЦИЯ</div>
+                                <h2 id="dossier-title" style="font-size:15px; font-weight:700; color:#fff; line-height:1.35;">Выберите карточку или нить</h2>
+                                <p id="dossier-subtitle" class="board-font-mono" style="font-size:11px; color:#9ca3af; margin-top:3px;"></p>
+                            </div>
+                            <button id="close-dossier" class="board-btn" style="padding:4px 9px;">✕</button>
+                        </div>
+                        <div id="dossier-body" class="custom-scroll selectable-text" style="padding:14px 16px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px;"></div>
+                    </aside>
+
+                    <!-- Модальное окно добавления узла -->
+                    <div id="modal-add-node" class="board-submodal">
+                        <div style="background:#171a21; border:1px solid rgba(255,255,255,0.16); border-radius:14px; width:100%; max-width:430px; padding:18px; display:flex; flex-direction:column; gap:12px; box-shadow:0 24px 60px rgba(0,0,0,0.85);">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3 style="font-size:15px; font-weight:700; color:#fff;">Добавить новую карточку на доску</h3>
+                                <button id="close-modal-node" class="board-btn">✕</button>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:10px; font-size:12px;">
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">Имя / Название объекта *</label>
+                                    <input id="new-node-title" type="text" class="board-input" placeholder="Например: Оперативник «Кедр»" />
+                                </div>
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                                    <div>
+                                        <label style="display:block; color:#9ca3af; margin-bottom:4px;">Фракция</label>
+                                        <select id="new-node-faction" class="board-select">
+                                            <option value="shf">ЧВК «S.H.F.» / Орион</option>
+                                            <option value="atlantis">ЧВК «Atlantis»</option>
+                                            <option value="ross">Россландия (RIF)</option>
+                                            <option value="pmc_raid">ЧВК «RAID»</option>
+                                            <option value="menro">Менрондия / АЭС</option>
+                                            <option value="pmc_mgf">MGF (ВС Менрондии)</option>
+                                            <option value="pmc_tfb_art">Task Force Berserk / А.Р.Т.</option>
+                                            <option value="las">ЧВК «ЛаС» / ССР</option>
+                                            <option value="bastion_q">Бастион / QIIIu</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block; color:#9ca3af; margin-bottom:4px;">Код / Позывной</label>
+                                        <input id="new-node-code" type="text" class="board-input" placeholder="Приказ № 408-ОБ" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">Краткая сводка на карточке</label>
+                                    <input id="new-node-summary" type="text" class="board-input" placeholder="Дезертир с контрактом № 678..." />
+                                </div>
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">Статус / Оперативные данные</label>
+                                    <input id="new-node-status" type="text" class="board-input" placeholder="В розыске (сектор Менрондия)" />
+                                </div>
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">Подробное досье</label>
+                                    <textarea id="new-node-details" rows="3" class="board-textarea" placeholder="Детали биографии, улики, заметки..."></textarea>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">
+                                <button id="cancel-modal-node" class="board-btn">Отмена</button>
+                                <button id="confirm-add-node" class="board-btn" style="background:#059669; border-color:#10b981; color:#fff; font-weight:600;">Прикрепить к доске</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Модальное окно добавления связи -->
+                    <div id="modal-add-edge" class="board-submodal">
+                        <div style="background:#171a21; border:1px solid rgba(255,255,255,0.16); border-radius:14px; width:100%; max-width:430px; padding:18px; display:flex; flex-direction:column; gap:12px; box-shadow:0 24px 60px rgba(0,0,0,0.85);">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3 style="font-size:15px; font-weight:700; color:#fff;">Натянуть нить связи между узлами</h3>
+                                <button id="close-modal-edge" class="board-btn">✕</button>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:10px; font-size:12px;">
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">От кого (Источник)</label>
+                                    <select id="new-edge-from" class="board-select"></select>
+                                </div>
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">К кому (Цель)</label>
+                                    <select id="new-edge-to" class="board-select"></select>
+                                </div>
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">Тип связи (цвет нити)</label>
+                                    <select id="new-edge-type" class="board-select">
+                                        <option value="hostile">Красная: Вражда / Охота / Предательство</option>
+                                        <option value="ally">Синяя: Спасение / Сделка / Союз</option>
+                                        <option value="secret">Жёлтая (пунктир): Тайна / Технология / Локация</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">Подпись на нити *</label>
+                                    <input id="new-edge-label" type="text" class="board-input" placeholder="Например: украл коды доступа" />
+                                </div>
+                                <div>
+                                    <label style="display:block; color:#9ca3af; margin-bottom:4px;">Описание связи для досье</label>
+                                    <textarea id="new-edge-desc" rows="2" class="board-textarea" placeholder="Подробности взаимодействия..."></textarea>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">
+                                <button id="cancel-modal-edge" class="board-btn">Отмена</button>
+                                <button id="confirm-add-edge" class="board-btn" style="background:#0284c7; border-color:#38bdf8; color:#fff; font-weight:600;">Соединить узлы</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="toast-msg"></div>
+                </div>
+            </div>
+
             <!-- ВСТРОЕННЫЙ PDF-ПРОСМОТРЩИК -->
             <div class="pdf-modal" id="pdfModal">
                 <div class="pdf-modal-bar">
@@ -1397,7 +1851,7 @@
                         Файл зашифрован по Приказу № 408-ОБ.<br>
                         <span style="color:#ffb703;">Подсказка: номер расторгнутого контракта (3 цифры).</span>
                     </p>
-                    <input type="password" id="kedrPassInput" placeholder="КОД ДОСТУПА..." 
+                    <input type="password" id="kedrPassInput" placeholder="КОД ДОСТУПА..."
                         style="width:100%; padding:12px; background:#040810; border:1px solid #00f0ff; color:#00f0ff; font-family:'JetBrains Mono', monospace; font-size:1rem; text-align:center; outline:none; margin-bottom:14px;"
                         onkeydown="if(event.key==='Enter') checkKedrCode()">
                     <div style="display:flex; gap:10px;">
@@ -1407,7 +1861,8 @@
                     <div id="kedrPassErr" style="color:#ff1e42; font-size:0.78rem; margin-top:12px; min-height:18px; font-weight:bold;"></div>
                 </div>
             </div>
-            <!-- ▼▼▼ ВСТАВИТЬ СЮДА: ВСТУПЛЕНИЕ И КАТСЦЕНА ▼▼▼ -->
+
+            <!-- ВСТУПЛЕНИЕ И КАТСЦЕНА -->
             <div class="pdf-modal open" id="cutsceneOverlay" style="z-index: 19; justify-content: center; align-items: center; background: #040810;">
                 <div id="cutscenePrompt" style="border: 2px solid var(--cyan); background: rgba(6, 22, 38, 0.95); padding: 32px; max-width: 460px; width: 90%; text-align: center; box-shadow: 0 0 35px var(--cyan-glow);">
                     <div style="color: var(--amber); font-size: 0.78rem; letter-spacing: 2px; margin-bottom: 10px;">
@@ -1427,7 +1882,6 @@
                     [ ПРОПУСТИТЬ КАТСЦЕНУ ]
                 </button>
             </div>
-            <!-- ▲▲▲ КОНЕЦ ВСТАВКИ ▲▲▲ -->
 
         </div>
     </div>
@@ -1462,7 +1916,7 @@
             }
         });
 
-        /* ================= 2. ПЕРЕКЛЮЧАТЕЛЬ СПЕКТРОВ (ГОЛУБОЙ / ОМЕГА) ================= */
+        /* ================= 2. ПЕРЕКЛЮЧАТЕЛЬ СПЕКТРОВ ================= */
         function toggleSpectrum() {
             const isOmega = document.body.classList.toggle('omega-mode');
             const btn = document.getElementById('spectrumToggle');
@@ -1476,7 +1930,7 @@
             }
         }
 
-        /* ================= 3. СЧЕТЧИК ИЗУЧЕННЫХ ДОСЬЕ И ШТАМПЫ ================= */
+        /* ================= 3. СЧЕТЧИК ИЗУЧЕННЫХ ДОСЬЕ ================= */
         let viewedDocs = JSON.parse(localStorage.getItem('las_viewed_docs') || '[]');
 
         function markCardAsViewed(title) {
@@ -1512,7 +1966,6 @@
             if (counterEl) counterEl.innerText = `ИЗУЧЕНО: ${count} / ${cards.length}`;
         }
 
-        // Отмечаем клики по ссылкам (las.html, raid.html) как изученные
         document.querySelectorAll('a.open-btn').forEach(link => {
             link.addEventListener('click', () => {
                 const card = link.closest('.dossier-card');
@@ -1553,12 +2006,12 @@
             });
         }
 
-        /* ================= 6. МОДАЛЬНЫЕ ОКНА И ПАРОЛЬ КЕДРА ================= */
-        function openPdfModal(title, pdfPath) {
+        /* ================= 6. МОДАЛЬНЫЕ ОКНА, ПАРОЛЬ КЕДРА И КАТСЦЕНА ================= */
+        function openPdfModal(title, pdfPath, triggerEl) {
             playTone(1100, 'sine', 0.12, 0.05);
-            // Находим карточку, с которой открыли PDF, и ставим штамп
-            if (event && event.target) {
-                const card = event.target.closest('.dossier-card');
+            const srcEl = triggerEl || (typeof event !== 'undefined' && event && event.target);
+            if (srcEl && srcEl.closest) {
+                const card = srcEl.closest('.dossier-card');
                 if (card) markCardAsViewed(card.querySelector('.card-title').innerText.trim());
             }
             document.getElementById('pdfModalTitle').innerText = title;
@@ -1585,7 +2038,6 @@
 
         function checkKedrCode() {
             const code = document.getElementById('kedrPassInput').value.trim();
-
             if (code === "678") {
                 markCardAsViewed("ОПЕРАТИВНИК «КЕДР»");
                 playTone(880, 'sine', 0.15, 0.06);
@@ -1598,24 +2050,15 @@
             }
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closePdfModal();
-                closeKedrLock();
-            }
-        });
-        /* ================= КАТСЦЕНА ПРИ ВХОДЕ ================= */
         function playCutscene() {
             const prompt = document.getElementById('cutscenePrompt');
             const video = document.getElementById('cutsceneVideo');
             const skipBtn = document.getElementById('skipVideoBtn');
-
             prompt.style.display = 'none';
             video.style.display = 'block';
             skipBtn.style.display = 'block';
-
             video.play();
-            video.onended = skipCutscene; // Автоматически откроет архив, когда ролик закончится
+            video.onended = skipCutscene;
         }
 
         function skipCutscene() {
@@ -1625,7 +2068,1019 @@
             video.src = '';
             overlay.classList.remove('open');
         }
-   
+
+        /* ================= 7. ЛОГИКА ДОСКИ СВЯЗЕЙ (50_qiiiu.html) ================= */
+        const FACTIONS = {
+            shf: {
+                name: 'ЧВК «S.H.F.» / Отдел «Орион»',
+                badgeStyle: 'background:rgba(99,102,241,0.2); color:#c7d2fe; border:1px solid rgba(129,140,248,0.4);',
+                accentColor: '#6366f1',
+                pinColor: '#6366f1'
+            },
+            atlantis: {
+                name: 'ЧВК «Atlantis» / ТОС',
+                badgeStyle: 'background:rgba(45,212,191,0.2); color:#99f6e4; border:1px solid rgba(45,212,191,0.4);',
+                accentColor: '#2dd4bf',
+                pinColor: '#2dd4bf'
+            },
+            ross: {
+                name: 'Россландия (Регулярные силы RIF)',
+                badgeStyle: 'background:rgba(244,63,94,0.2); color:#fecdd3; border:1px solid rgba(251,113,133,0.4);',
+                accentColor: '#f43f5e',
+                pinColor: '#f43f5e'
+            },
+            pmc_raid: {
+                name: 'ЧВК «RAID» (Штурм и Разведка)',
+                badgeStyle: 'background:rgba(249,115,22,0.2); color:#fed7aa; border:1px solid rgba(251,146,60,0.45);',
+                accentColor: '#f97316',
+                pinColor: '#f97316'
+            },
+            menro: {
+                name: 'Менрондия / АЭС',
+                badgeStyle: 'background:rgba(245,158,11,0.2); color:#fde68a; border:1px solid rgba(251,191,36,0.4);',
+                accentColor: '#f59e0b',
+                pinColor: '#f59e0b'
+            },
+            pmc_mgf: {
+                name: 'MGF (Вооружённые силы Менрондии)',
+                badgeStyle: 'background:rgba(163,230,53,0.2); color:#d9f99d; border:1px solid rgba(163,230,53,0.45);',
+                accentColor: '#a3e635',
+                pinColor: '#a3e635'
+            },
+            pmc_tfb_art: {
+                name: 'Task Force Berserk / Департамент А.Р.Т.',
+                badgeStyle: 'background:rgba(34,211,238,0.2); color:#a5f3fc; border:1px solid rgba(34,211,238,0.45);',
+                accentColor: '#22d3ee',
+                pinColor: '#22d3ee'
+            },
+            las: {
+                name: 'ЧВК «ЛаС» / Верховный Совет ССР',
+                badgeStyle: 'background:rgba(148,163,184,0.2); color:#e2e8f0; border:1px solid rgba(203,213,225,0.4);',
+                accentColor: '#cbd5e1',
+                pinColor: '#cbd5e1'
+            },
+            bastion_q: {
+                name: 'НИИ «Бастион» & Станция QIIIu',
+                badgeStyle: 'background:rgba(192,132,252,0.2); color:#e9d5ff; border:1px solid rgba(192,132,252,0.4);',
+                accentColor: '#c084fc',
+                pinColor: '#c084fc'
+            }
+        };
+
+        const DEFAULT_NODES = [
+            {
+                id: 'typhoon', title: 'Тайфон', code: 'ЧВК «S.H.F.» // КУРАТОР «ОРИОНА»', faction: 'shf', x: 160, y: 175,
+                summary: 'Куратор Харрингтона в теневой ЧВК «Secret Highly Fighters» (S.H.F.). Оказался шпионом НИИ «Бастион», использовавшим отдел «Орион» втёмную.',
+                officialStatus: 'Куратор экспериментального отдела «Орион» (ЧВК «Secret Highly Fighters»)',
+                actualStatus: 'Предатель-инфильтратор «Бастиона»; побеждён Харрингтоном в прототипе экзоскелета «Титан»',
+                tags: ['ЧВК S.H.F.', 'SPY-система', 'Инжектор Insert', 'Экзоскелет «Титан»'],
+                details: [
+                    'Курировал новичка Кайдена Харрингтона после его вербовки в закрытом НИИ наёмниками ЧВК «Secret Highly Fighters» (S.H.F.) и выдал ему доступ к маскировке «SPY-система» и фазовому инжектору «Insert».',
+                    'Использовал оперативников ЧВК «S.H.F.» (отдел «Орион») втёмную для расчистки аномального измерения НИИ «Бастион» и подготовки диверсии с распылением АА-50.',
+                    'В подземном штабе «Бастиона» раскрыл себя в тяжёлом экзоскелете класса «Титан», но был обездвижен Харрингтоном и отдан бойцам S.H.F.'
+                ]
+            },
+            {
+                id: 'harrington', title: 'Кайден Джонович Харрингтон', code: 'РОД. 29.05.2994 (32 ГОДА) // ЦЕЛЬ №03 «ЛаС»', faction: 'shf', x: 520, y: 175,
+                summary: 'Зам. главы отдела «Орион» (ЧВК «S.H.F.»), создатель штамма АА-50, ПСИ-планшета и чертежей «Игниса». Ныне — Научрук на QIIIu.',
+                officialStatus: 'Научный руководитель РнД на станции QIIIu (память стёрта нейро-блоком ЧВК «S.H.F.»)',
+                actualStatus: 'Высший приоритет ликвидации (Цель №03) для ЧВК «ЛаС»; автор биооружия АА-50',
+                tags: ['ЧВК S.H.F.', 'АА-50', 'Заключённый №45', 'Прототип «Игнис»', 'Синдром Капгра'],
+                details: [
+                    'Сын военного инженера Джона и архивариуса. В 24 года в закрытом НИИ тайно синтезировал стимуляторы и нейротоксины; завербован рекрутером ЧВК «Secret Highly Fighters» (S.H.F.) в отдел «Орион».',
+                    'Отключил ПСИ-вышки НИИ «Бастион», получив паракузию и синдром Капгра. Сжал технологию вышек до компактного ПСИ-планшета.',
+                    'На Заключённом №45 вывел Образец №3 («Запертое сознание») и штамм АА-50, после чего распылил его в вентиляцию АЭС «Менрондия-1» под прикрытием SPY-системы.',
+                    'При побеге с АЭС обронил чертежи плазменных когтей «Игнис». Позже перевязал раненого Кристофера в Секторе-14, перенёс нейро-блокировку памяти от ЧВК «S.H.F.» и стал Научным руководителем на QIIIu.'
+                ]
+            },
+            {
+                id: 'fischer', title: 'Карлос Фишер', code: 'ЧВК «S.H.F.» // ID: SHF-0419-K (48 ЛЕТ)', faction: 'shf', x: 150, y: 420,
+                summary: 'Старший оперативник и вербовщик ЧВК «S.H.F.» (отдел «Орион»). Спас «Спайдера» в коллекторе АЭС, списан в Сектор-14.',
+                officialStatus: 'Списан по ранению (хрип правого лёгкого, хромированная трость)',
+                actualStatus: 'Цель №02 для ЧВК «ЛаС»; носитель секретных данных ЧВК «S.H.F.» в Секторе-14',
+                tags: ['ЧВК S.H.F.', 'Карта ORION-74', 'Коллектор Сектора-02', 'Сектор-14'],
+                details: [
+                    'Бывший пограничник Менрондии; после гибели семьи подписал контракт с закрытой ЧВК «Secret Highly Fighters» (S.H.F.).',
+                    'В коллекторе Сектора-02 АЭС прикрыл огнём Кристофера «Спайдера» Борисова, выронив вербовочную карту SHF-0419-K с квантовым транспондером (код ORION-74).',
+                    'Эвакуирован дроном «Ориона» по подкожному маячку и списан с травмой правого лёгкого в Сектор-14 («Тихий ярус»), где повторно защитил Кристофера при нападении Долороффа.'
+                ]
+            },
+            {
+                id: 'bastion', title: 'НИИ «Бастион»', code: 'ИЗОЛИРОВАННОЕ ИЗМЕРЕНИЕ // ПСИ-ВЫШКИ', faction: 'bastion_q', x: 150, y: 650,
+                summary: 'Аномальный научный комплекс за портальным пузырём. Источник ПСИ-излучения и экзоскелета класса «Титан».',
+                officialStatus: 'Засекреченный объект вне юрисдикции государств',
+                actualStatus: 'Вышки отключены Харрингтоном; схемы комплекса стали предметом торга между S.H.F. и «Атлантисом»',
+                tags: ['Портальная арка', 'ПСИ-излучение', 'Каркас «Титан»', 'Схемы комплекса'],
+                details: [
+                    'Удерживался бойцами «Ориона» после перехода через пространственный пузырь. Излучение вышек вызывало тяжёлые когнитивные расстройства.',
+                    'Агент «Бастиона» Тайфон внедрился в руководство S.H.F., чтобы направить ресурсы «Ориона» в интересах комплекса.'
+                ]
+            },
+            {
+                id: 'menro_coverup', title: 'Замалчивание властей Менрондии', code: 'ВСПЫШКА АА-50 // 2030 Г. → КРИЗИС', faction: 'menro', x: 960, y: 170,
+                summary: 'Вспышку долго игнорировали и замалчивали: власти успокаивали народ, ввели запоздалый локдаун, что привело к бунтам и коллапсу.',
+                officialStatus: 'Заявления администрации: «Ситуация под контролем, паника недопустима»',
+                actualStatus: 'Потеря контроля после укуса у бара; дефицит оружия, бунты, мобилизация и вмешательство сил Россландии',
+                tags: ['Запоздалый локдаун', 'Дефицит оружия', 'Письма благодарности', 'Бунты'],
+                details: [
+                    'После утечки АА-50 и инцидента у бара правительство долго успокаивало население и скрывало реальный масштаб эпидемии.',
+                    'Локдаун ввели слишком поздно, без предупреждений и запасов — начались беспорядки, а заражённые прорвали периметр.',
+                    'На фоне нехватки патронов на АЭС наверху продолжали рассылать формальные благодарности персоналу.'
+                ]
+            },
+            {
+                id: 'npp_menro', title: 'АЭС «Менрондия-1» (Сектор-02)', code: 'РЕАКТОР 4 // ОСН. 1989 (ОЛИВЕЙРА)', faction: 'menro', x: 1330, y: 230,
+                summary: 'Главный узел боёв: утечка АА-50, прорыв Реактора 4, столкновение MGF, RIF/RAID, Atlantis, Task Force Berserk и зачистка «ЛаС».',
+                officialStatus: 'Техногенная авария и карантинный периметр (позже — полная аннигиляция)',
+                actualStatus: 'Поле боя нескольких фракций; разрушена аннигиляционными зарядами ЧВК «ЛаС» по «Коду Магнум»',
+                tags: ['Реактор 4', 'Модуль 6С', 'Сектор-02', 'Аннигиляция'],
+                details: [
+                    'Построена по закону о «Зелёной атомной энергии» 1989 г. (администрация Оливейры). В подземных уровнях скрывалась биолаборатория.',
+                    'После распыления АА-50 в вентиляцию научный сотрудник Дуарт зафиксировал разгерметизацию Реактора 4, а Джейс Холдер (заявка ENG-6C-031) сообщил о сбое в холодильном модуле 6С.',
+                    'Сержант Сиерра вскрыл подсобный склад и нашёл иностранное оружие и оборудование S.H.F., предупредив бойцов не входить в душевые.'
+                ]
+            },
+            {
+                id: 'gilbert', title: 'Капрал / Объект «Гилберт»', code: '1-Я ВОЛНА // ШЛЮЗ СЕКТОРА-02', faction: 'menro', x: 1700, y: 170,
+                summary: 'Психопат и садист 1-й волны: мутировал от АА-50 в автономного берсерка с дробовиком и был застрелен Долороффом.',
+                officialStatus: 'В базе по паролю 231 досье отсутствует / числится погибшим в 1-й волне',
+                actualStatus: 'Мутировал в неуправляемого гибрида («STAY OUT OF MY WAY» кровью), в паранойе принял отряд Долороффа за мутантов и был им убит',
+                tags: ['Мутация АА-50', 'Дробовик', 'Пароль 231', 'Паранойя'],
+                details: [
+                    'Упоминается в дневнике рядового Мигеля как безжалостный боец, входивший в группу под началом Капитана.',
+                    'Под воздействием штамма АА-50 мутировал в автономного берсерка, опасного и для людей, и для заражённых.',
+                    'В приступе паранойи открыл огонь из дробовика по бойцам в противогазах; Долорофф обошёл его с фланга и застрелил.'
+                ]
+            },
+            {
+                id: 'captain_mikhail', title: 'Объект «Капитан» и Пожарный Михаил', code: 'ВЫСШИЕ ФОРМЫ АА-50 // ОТЧЁТ КАМПОСА', faction: 'menro', x: 1330, y: 510,
+                summary: 'Две самые опасные мутации на АЭС: координатор орды «Капитан» и запертый в шлюзе реактора гигант «Михаил».',
+                officialStatus: 'Биологическая угроза класса А в зоне отчуждения АЭС',
+                actualStatus: 'Мутации усилены радиацией Реактора 4 (согласно Отчёту об исследовании А88)',
+                tags: ['Белые глаза', 'Фосфоресцирующие когти', 'Термокостюм', 'Пожарный топор'],
+                details: [
+                    'Объект «Капитан» — бывший командир 1-й волны, сохранивший координацию орды; обследование растерзанных тел провёл капрал Кампос.',
+                    'Старший пожарный Михаил — заперт автоматикой в гермошлюзе реакторного блока; под действием АА-50 и радиации превратился в гиганта в оплавленном термокостюме с пожарным топором.'
+                ]
+            },
+            {
+                id: 'brem', title: 'Виктор Александрович Брем', code: 'КАПИТАН MGF (42 ГОДА) // БЛОКПОСТ «ЭХО-4»', faction: 'pmc_mgf', x: 1700, y: 470,
+                summary: 'Капитан тактической разведки регулярных сил Менрондии (MGF) на блокпосту «Эхо-4». Похищен Долороффом и под пытками выдал «Атлантису» коды спутников и маршруты ЦК.',
+                officialStatus: 'Пропал без вести при нападении на блокпост «Эхо-4» ВС Менрондии',
+                actualStatus: 'Похищен Долороффом через шлюз MGF (мастер-код 44-ECHO) и сломан пытками в подвале',
+                tags: ['ВС Менро (MGF)', 'Блокпост Эхо-4', 'Код 44-ECHO', 'Коды спутников'],
+                details: [
+                    'Служил капитаном тактической разведки в регулярной армии Менрондии (MGF) и командовал блокпостом «Эхо-4», где начинал службу молодой лейтенант Сергей Долорофф.',
+                    'После вербовки Долороффа в департамент Ocean-1 «Атлантиса» тот проник на блокпост «Эхо-4» по мастер-коду 44-ECHO, выкрал Брема и пытками выбил коды спутников и графики конвоев.'
+                ]
+            },
+            {
+                id: 'doloroff', title: 'Сергей Рюрикович Долорофф', code: '«ТРОЙ» // №231 // «ГАРПУН» (36 ЛЕТ)', faction: 'atlantis', x: 2110, y: 200,
+                summary: 'Лейтенант Менрондии → Ст. лейтенант ЧВК «Atlantis» (Ocean-1) → Глава СБ станции QIIIu. Владелец экзоскелета «Молох» с когтями «Игнис».',
+                officialStatus: 'В базе «Атлантиса»: Ликвидирован. На станции QIIIu: образцовый ГСБ',
+                actualStatus: 'Выжил и сбежал; убил Гилберта и Командира RAID; охотился на «Спайдера»; Цель №04 для ЧВК «ЛаС»',
+                tags: ['Экзоскелет «Молох»', 'Когти «Игнис»', 'Доктор Эванс', 'ГСБ QIIIu', '№412'],
+                details: [
+                    'Родился в Менрондии, говорит с немецким акцентом, курит трубку, страдает алкогольной амнезией и ПТСР.',
+                    'Похищен наёмниками ЧВК «Atlantis» (Ocean-1) и подписал контракт Класса-С. Пытал своего бывшего капитана Виктора Брема.',
+                    'На каркас экзоскелета «Молох» установил плазменный модуль «Игнис» (по чертежам Харрингтона), а после перегрузки заменил плазму на 3 титановых когтя.',
+                    'Убил Командира RAID в ближнем бою, преследовал «Спайдера» до Сектора-14 (пережил остановку сердца от тройной дозы стимуляторов). После лечения у доктора Эванса стал Главой СБ на станции QIIIu.'
+                ]
+            },
+            {
+                id: 'station_qiiiu', title: 'Космическая станция QIIIu', code: 'УДАЛЁННЫЙ ОРБИТАЛЬНЫЙ ОБЪЕКТ // ТОЧКА СБОРКИ', faction: 'bastion_q', x: 2460, y: 360,
+                summary: 'Место, где после событий на АЭС независимо друг от друга заняли ключевые посты Кайден Харрингтон (РнД) и Сергей Долорофф (ГСБ).',
+                officialStatus: 'Штатная исследовательская станция корпоративного сектора',
+                actualStatus: 'Пороховая бочка: Научрук (создатель АА-50) и ГСБ (ветеран «Атлантиса» с АЭС) работают бок о бок',
+                tags: ['Научрук РнД', 'Глава СБ', 'Инспектор ЦК', 'Синий Щит'],
+                details: [
+                    'После зачистки АЭС «Менрондия-1» сюда после нейро-блокировки памяти S.H.F. устроился Кайден Харрингтон на должность Научного руководителя.',
+                    'Сюда же после лечения у доктора Эванса перевёлся Сергей Долорофф, заняв пост Главы Службы Безопасности.'
+                ]
+            },
+            {
+                id: 'spider', title: 'Кристофер «Спайдер» Борисов', code: 'ПОПАЛ НА АЭС В 20 ЛЕТ // СЕЙЧАС 23 // ЦЕЛЬ №01', faction: 'ross', x: 220, y: 830,
+                summary: 'Разведчик RAID / рядовой RIF Россландии. Официально считается мёртвым на АЭС, но сбежал, заключил сделку и вернулся в армию механиком.',
+                officialStatus: 'Погиб при зачистке Сектора-02 АЭС (в деле «ЛаС» пометка: на станции ему 20 лет, сейчас 23)',
+                actualStatus: 'Выжил и сбежал; Цель №01 на ликвидацию для ЧВК «ЛаС» (замечен в Секторе-09)',
+                tags: ['Карта SHF-0419-K', 'Сделка на крыше', 'Сектор-09', 'Механик RIF'],
+                details: [
+                    'Служил разведчиком спецподразделения RAID (RIF). Попал на станцию в 20 лет; к текущему моменту ему 23 года.',
+                    'В коллекторе Сектора-02 был спасён оперативником S.H.F. Карлосом Фишером и подобрал карту SHF-0419-K (код ORION-74), которая вывела его к портальной арке в Секторе-09.',
+                    'Заключил сделку на крыше с представителями «Атлантиса» и S.H.F., выжил после столкновения с Долороффом в Секторе-14 и вернулся в Россландию механиком.'
+                ]
+            },
+            {
+                id: 'raid_commander', title: 'Командир RAID', code: 'ВЕТЕРАН РОССЛАНДИИ (50 ЛЕТ) // ЭКЗОСКЕЛЕТ + РПД', faction: 'ross', x: 620, y: 830,
+                summary: 'Основатель спецподразделения RAID (RIF). Сражался на АЭС в тяжёлом экзоскелете с РПД и кувалдой; погиб в схватке с Долороффом.',
+                officialStatus: 'Пал смертью храбрых при исполнении долга в Секторе-02',
+                actualStatus: 'Погиб в рукопашной схватке с Сергеем Долороффом от перегрузки титановых когтей «Игниса»',
+                tags: ['Пулемёт РПД', 'Боевая кувалда', 'Фото семьи', 'Сектор-02'],
+                details: [
+                    '50-летний офицер Россландии, создатель элитного штурмового отряда RAID.',
+                    'Действовал в тяжёлом экзоскелете с пулемётом РПД и боевой кувалдой, храня под бронёй фото семьи.'
+                ]
+            },
+            {
+                id: 'sectors_09_14', title: 'Сектор-09 (Пещера) и Сектор-14 (Тихий ярус)', code: 'ГЛУБИННЫЕ УРОВНИ МЕГАПОЛИСА', faction: 'ross', x: 420, y: 1120,
+                summary: 'Скрытые локации после бегства с АЭС: портальная арка S.H.F. в Секторе-09 и убежище Карлоса Фишера в Секторе-14.',
+                officialStatus: 'Заброшенные технические коллекторы и нижние жилые ярусы',
+                actualStatus: 'Точка выхода Кристофера на S.H.F. (Сектор-09) и место схватки с Долороффом (Сектор-14)',
+                tags: ['Портальная арка', 'Тихий ярус', 'Тройная доза стимуляторов'],
+                details: [
+                    'Сектор-09 («Пещера») — узел, где транспондер карты SHF-0419-K активировал портальную арку S.H.F. для «Спайдера».',
+                    'Сектор-14 («Тихий ярус») — место ссылки Фишера, куда Долорофф выследил Кристофера и пережил остановку сердца от тройной дозы стимуляторов.'
+                ]
+            },
+            {
+                id: 'las_protocol', title: 'ЧВК «ЛаС» и Протокол «Hypomnesia» (H-0)', code: 'ПРИКАЗ № 30-09/MP // «КОД МАГНУМ»', faction: 'las', x: 1350, y: 930,
+                summary: 'Карательный инструмент Верховного Совета ССР: зачистка АЭС, расстрел пленных в Б-2, охота на 4 выживших и стирание памяти бойцам.',
+                officialStatus: 'Ликвидация последствий техногенной катастрофы',
+                actualStatus: 'Тотальная зачистка свидетелей (Цели №01–04), аннигиляция АЭС и стирание памяти оперативникам по Протоколу H-0',
+                tags: ['Код Магнум', 'Протокол H-0', 'Сектор Б-2', 'Приказ № 408-ОБ (Кедр)'],
+                details: [
+                    'По Приказу № 30-09/MP («Код Магнум») ЧВК «ЛаС» расстреляла пленных в секторе Б-2, уничтожила 300+ бойцов Atlantis, 100+ S.H.F. и 50+ RAID, после чего подорвала АЭС аннигиляционными зарядами.',
+                    'Протокол «Hypomnesia» (H-0) предписывает чистку инфополя и стирание памяти собственным бойцам.',
+                    'Цели ликвидации: №01 Кристофер Борисов, №02 Карлос Фишер, №03 Кайден Харрингтон, №04 Сергей Долорофф. Приказом № 408-ОБ разыскивается дезертир «Кедр» (контракт № 678).'
+                ]
+            },
+            {
+                id: 'witnesses_misc', title: 'Свидетели и побочные нити (Бжочвенич, Тейлор, А88)', code: 'ОТЧЁТ R1F // ИССЛЕДОВАНИЕ А88 // №412', faction: 'menro', x: 1850, y: 960,
+                summary: 'Инженер Бжочвенич и водитель Лев на БТР, генерал Тейлор и рядовой Кайл, опыты с радиацией А88 и соучастник №412.',
+                officialStatus: 'Разрозненные полевые рапорты и закрытые лабораторные отчёты',
+                actualStatus: 'Подтверждают попытки утечки данных третьей стороне и усиление мутаций АА-50 от радиации',
+                tags: ['БТР Бжочвенича', 'Кайл Тейлор', 'Отчёт А88', 'Штрафбат R1F', 'Сотрудник №412'],
+                details: [
+                    'Инженер Владимир Бжочвенич и водитель Лев пытались на БТР прорваться через периметр и передать данные о вирусе третьей стороне.',
+                    'Генерал Тейлор пытался вывезти с АЭС своего сына — рядового Кайла Тейлора.',
+                    'Отчёт А88 зафиксировал ускорение мутаций при облучении, медотчёт R1F — потери группы (37 в строю из 50), а в логах «Атлантиса» рядом с №231 фигурирует соучастник №412.'
+                ]
+            },
+            {
+                id: 'pmc_raid_branch', title: 'ЧВК «RAID» (Штурм и Разведка Россландии)', code: 'ОПЕРАТИВНАЯ ВЕТКА // СЕКТОР-02 АЭС', faction: 'pmc_raid', x: 2820, y: 175,
+                summary: 'Штурмово-разведывательная ветка сил Россландии: заход в Сектор-02 на АЭС, взаимодействие с RIF/штрафбатом, бой у реактора и удар «ЛаС».',
+                officialStatus: 'Специальное подразделение быстрого реагирования и разведки при контингенте Россландии',
+                actualStatus: 'Передовой штурмовой кулак в Секторе-02; понёс тяжёлые потери в боях с мутантами, Долороффом и зачисткой ЧВК «ЛаС» (50+ бойцов)',
+                tags: ['Медотчёт R1F', 'Штрафбат', 'Сектор-02', '50+ ликвидированных «ЛаС»'],
+                details: [
+                    'Вмешалась в кризис после вспышки АА-50 и замалчивания властей Менрондии, войдя в Сектор-02 на АЭС «Менрондия-1».',
+                    'Действовала в связке с частями RIF и штрафбатом (по медотчёту R1F в строю оставалось 37 из 50 бойцов).',
+                    'В её составе действовали Кристофер «Спайдер» Борисов и Командир RAID; при зачистке по «Коду Магнум» ЧВК «ЛаС» уничтожила свыше 50 бойцов RAID.'
+                ]
+            },
+            {
+                id: 'pmc_mgf_branch', title: 'MGF (Вооружённые силы Менрондии)', code: 'MENRO GROUND FORCES // РЕГУЛЯРНАЯ АРМИЯ МЕНРО', faction: 'pmc_mgf', x: 2820, y: 455,
+                summary: 'Государственные регулярные вооружённые силы Менрондии (НЕ ЧВК): удержание карантина после позднего локдауна, блокпосты («Эхо-4»), война с RIF и потери при зачистке АЭС.',
+                officialStatus: 'Регулярные сухопутные войска и охранно-карантинные части государства Менрондия',
+                actualStatus: 'Оборона блокпостов и карантинного периметра на фоне запоздалого локдауна, утечек кодов через Брема, войны с RIF и тяжёлых потерь при санации «ЛаС»',
+                tags: ['Регулярная армия', 'НЕ ЧВК', 'Карантинный периметр', 'Блокпост Эхо-4', 'Рядовой Мигель'],
+                details: [
+                    'MGF (Menro Ground Forces) — государственные регулярные вооружённые силы Менрондии, поднятые по тревоге после замалчивания вспышки АА-50 и запоздалого локдауна.',
+                    'Удерживали карантинный периметр, КПП и блокпост «Эхо-4» капитана Виктора Брема.',
+                    'Вели бои с RIF и понесли тяжёлые потери при аннигиляции АЭС силами ЧВК «ЛаС».'
+                ]
+            },
+            {
+                id: 'pmc_tfb_art_branch', title: 'Task Force Berserk / Департамент А.Р.Т.', code: 'ТАКТИЧЕСКАЯ ГРУППА & УЧЁТ / ОТЧЁТНОСТЬ АЭС', faction: 'pmc_tfb_art', x: 2820, y: 860,
+                summary: 'Оперативно-аналитическая ветка в зоне АЭС: рапорты о нехватке оружия, разгерметизация Реактора 4, модуль 6С, отчёт А88 и данные о Капитане.',
+                officialStatus: 'Специализированная оперативная группа (Task Force Berserk) и Департамент А.Р.Т. в периметре АЭС',
+                actualStatus: 'Фиксировала провал снабжения, аномалии радиации + АА-50 (А88), угрозу гибрида Капитана и столкнулась с зачисткой «ЛаС»',
+                tags: ['Рапорт Рамиресу', 'Реактор 4 / Модуль 6С', 'Отчёт А88', 'Капрал Кампос'],
+                details: [
+                    'Фиксировала острый дефицит вооружения на АЭС (рапорт И. К. Амбросио начальнику Рамиресу).',
+                    'Документировала разгерметизацию Реактора 4, сбой модуля 6С (ENG-6C-031), находки сержанта Сиерры, отчёт А88 и полевые выводы капрала Кампоса о гибриде «Капитане».'
+                ]
+            },
+            {
+                id: 'pmc_atlantis_branch', title: 'ЧВК «Atlantis» (ТОС / Ocean-1)', code: 'АЙРЛАНДИЯ, ОСН. 2029 // КОНТРАКТЫ КЛАССА-С', faction: 'atlantis', x: 2450, y: 155,
+                summary: 'Транснациональная ЧВК под управлением ТОС: похищение бойцов («Эхо-4»), охота за чертежами термоядерного реактора и «Игниса», рейд на АЭС.',
+                officialStatus: 'Частная военная корпорация (подавление протестов 2031 г., связи с НАТО и Великобританией)',
+                actualStatus: 'Завербовала Долороффа (№231), выбила коды ЦК через Брема, потеряла 300+ наёмников при зачистке ЧВК «ЛаС»',
+                tags: ['ЧВК Atlantis', 'ТОС', 'Ocean-1', 'Контракт Класса-С', '300+ ликвидированных'],
+                details: [
+                    'Основана в 2029 году в Айрландии; управляется через сеть ТОС.',
+                    'Через департамент Ocean-1 завербовала Долороффа (№231), похитила и пытала капитана MGF Виктора Брема ради кодов спутников и конвоев ЦК, участвовала в сделке со «Спайдером» и потеряла свыше 300 бойцов при зачистке «ЛаС».'
+                ]
+            },
+            {
+                id: 'pmc_shf_branch', title: 'ЧВК «S.H.F.» (Secret Highly Fighters)', code: 'ЗАСЕКРЕЧЕННАЯ ЧВК // ОТДЕЛ «ОРИОН»', faction: 'shf', x: 500, y: 420,
+                summary: 'Высокотехнологичная теневая ЧВК: экспедиции в НИИ «Бастион», создание АА-50 и «Игниса», диверсия на АЭС, нейро-блокировка памяти.',
+                officialStatus: 'Официально не существует; действует через SPY-маскировку, подкожные маячки и квантовые карты',
+                actualStatus: 'Организовала утечку АА-50 в вентиляцию АЭС через «Орион»; потеряла 100+ оперативников от «ЛаС» и стёрла память Харрингтону',
+                tags: ['ЧВК S.H.F.', 'Отдел «Орион»', 'SPY-система', 'Нейро-блок', '100+ ликвидированных'],
+                details: [
+                    'Использует фазовые инжекторы «Insert», маскировку «SPY-система», портальные арки и квантовые карты ORION-74.',
+                    'Через отдел «Орион» распылила штамм АА-50 в вентиляцию АЭС, списала Карлоса Фишера в Сектор-14, стёрла память Харрингтону и потеряла 100+ оперативников от удара ЧВК «ЛаС».'
+                ]
+            }
+        ];
+
+        const DEFAULT_EDGES = [
+            { id: 'e1', from: 'typhoon', to: 'harrington', type: 'hostile', label: 'предал в экзоскелете «Титан»', desc: 'Куратор «Ориона» Тайфон оказался шпионом НИИ «Бастион» и использовал Харрингтона втёмную.' },
+            { id: 'e2', from: 'doloroff', to: 'brem', type: 'hostile', label: 'похитил (44-ECHO) и пытал', desc: 'Долорофф проник на блокпост «Эхо-4» по коду 44-ECHO, выкрал капитана Брема и пытками выбил коды спутников и конвоев ЦК.' },
+            { id: 'e3', from: 'doloroff', to: 'gilbert', type: 'hostile', label: 'застрелил в Секторе-02', desc: 'Мутировавший берсерк Гилберт в паранойе открыл огонь по бойцам в противогазах и был застрелен Долороффом.' },
+            { id: 'e4', from: 'doloroff', to: 'raid_commander', type: 'hostile', label: 'убил когтями «Игниса»', desc: 'В ближнем бою в Секторе-02 Долорофф убил Командира RAID перегруженными титановыми когтями.' },
+            { id: 'e5', from: 'doloroff', to: 'spider', type: 'hostile', label: 'преследовал до Сектора-14', desc: 'Долорофф выследил выжившего Кристофера в Секторе-14, где пережил остановку сердца от тройной дозы стимуляторов.' },
+            { id: 'e6', from: 'las_protocol', to: 'npp_menro', type: 'hostile', label: 'аннигиляция по «Коду Магнум»', desc: 'По Приказу № 30-09/MP ЧВК «ЛаС» расстреляла пленных в Б-2 и уничтожила АЭС аннигиляционными зарядами.' },
+            { id: 'e7', from: 'las_protocol', to: 'spider', type: 'hostile', label: 'Цель №01 на ликвидацию', desc: 'Кристофер Борисов числится Целью №01 на ликвидацию для ЧВК «ЛаС» (замечен в Секторе-09).' },
+            { id: 'e8', from: 'las_protocol', to: 'fischer', type: 'hostile', label: 'Цель №02 на ликвидацию', desc: 'Карлос Фишер внесён в список ликвидации «ЛаС» как носитель данных отдела «Орион».' },
+            { id: 'e9', from: 'las_protocol', to: 'harrington', type: 'hostile', label: 'Цель №03 (высший приоритет)', desc: 'Создатель штамма АА-50 разыскивается ЧВК «ЛаС» как главный свидетель и автор биоугрозы.' },
+            { id: 'e10', from: 'las_protocol', to: 'doloroff', type: 'hostile', label: 'Цель №04 на ликвидацию', desc: 'Бывший старший лейтенант «Атлантиса» №231 числится Целью №04 для ЧВК «ЛаС».' },
+            { id: 'e11', from: 'fischer', to: 'spider', type: 'ally', label: 'спас в коллекторе (карта SHF)', desc: 'Карлос Фишер прикрыл Кристофера в коллекторе Сектора-02, оставив ему карту SHF-0419-K, и защищал в Секторе-14.' },
+            { id: 'e12', from: 'spider', to: 'sectors_09_14', type: 'ally', label: 'выход через портал и убежище', desc: 'По карте Фишера «Спайдер» вышел к портальной арке S.H.F. в Секторе-09 и укрывался в Секторе-14.' },
+            { id: 'e13', from: 'harrington', to: 'spider', type: 'ally', label: 'перевязал раны в Секторе-14', desc: 'После схватки с Долороффом в Секторе-14 Харрингтон перевязал раненого Кристофера.' },
+            { id: 'e14', from: 'raid_commander', to: 'spider', type: 'ally', label: 'командир в отряде RAID', desc: 'Кристофер служил разведчиком под началом Командира RAID во время боёв на АЭС.' },
+            { id: 'e15', from: 'harrington', to: 'bastion', type: 'secret', label: 'отключил ПСИ-вышки', desc: 'Харрингтон отключил ПСИ-вышки «Бастиона» и сжал их технологию до ПСИ-планшета.' },
+            { id: 'e16', from: 'harrington', to: 'npp_menro', type: 'secret', label: 'распылил АА-50 в вентиляцию', desc: 'Под прикрытием SPY-системы Харрингтон распылил АА-50 в вентиляцию АЭС «Менрондия-1».' },
+            { id: 'e17', from: 'menro_coverup', to: 'npp_menro', type: 'secret', label: 'игнор вспышки и поздний локдаун', desc: 'Замалчивание вспышки и запоздалый локдаун властей Менрондии привели к потере контроля над АЭС.' },
+            { id: 'e18', from: 'harrington', to: 'doloroff', type: 'secret', label: 'чертежи когтей «Игнис»', desc: 'Утерянные Харрингтоном чертежи «Игниса» были перехвачены «Атлантисом» и применены Долороффом на «Молохе».' },
+            { id: 'e19', from: 'harrington', to: 'station_qiiiu', type: 'secret', label: 'нейро-блок → Научрук РнД', desc: 'После нейро-блокировки памяти от S.H.F. Харрингтон стал Научным руководителем на станции QIIIu.' },
+            { id: 'e20', from: 'doloroff', to: 'station_qiiiu', type: 'secret', label: 'сбежал/выжил → Глава СБ', desc: 'После реабилитации у доктора Эванса Долорофф занял пост Главы СБ станции QIIIu.' },
+            { id: 'e21', from: 'npp_menro', to: 'captain_mikhail', type: 'secret', label: 'радиация Реактора 4 + АА-50', desc: 'Радиация Реактора 4 усилила мутации инфицированных (Отчёт А88).' },
+            { id: 'e22', from: 'npp_menro', to: 'witnesses_misc', type: 'secret', label: 'утечка данных и рапорты А88/R1F', desc: 'Попытки вывоза данных Бжочвеничем и Львом, рапорты А88/R1F и история Кайла Тейлора.' },
+            { id: 'e23', from: 'pmc_raid_branch', to: 'menro_coverup', type: 'secret', label: 'ввод сил в Сектор-02 после вспышки', desc: 'ЧВК «RAID» вошла в Сектор-02 после провала сдерживания вспышки АА-50.' },
+            { id: 'e24', from: 'pmc_raid_branch', to: 'spider', type: 'ally', label: 'разведка RAID и сводка R1F', desc: 'Кристофер «Спайдер» Борисов действовал в разведке RAID; потери отражены в сводке R1F.' },
+            { id: 'e25', from: 'pmc_raid_branch', to: 'raid_commander', type: 'ally', label: 'ударный костяк и бой у АЭС', desc: 'Командир RAID возглавлял штурмовые действия в Секторе-02.' },
+            { id: 'e26', from: 'las_protocol', to: 'pmc_raid_branch', type: 'hostile', label: 'ликвидация 50+ бойцов RAID', desc: 'При зачистке по «Коду Магнум» ЧВК «ЛаС» уничтожила свыше 50 бойцов RAID.' },
+            { id: 'e27', from: 'pmc_mgf_branch', to: 'menro_coverup', type: 'secret', label: 'карантин ВС Менро после позднего локдауна', desc: 'Регулярные силы Менрондии (MGF) держали периметр после запоздалого локдауна.' },
+            { id: 'e28', from: 'pmc_mgf_branch', to: 'npp_menro', type: 'hostile', label: 'война с RIF и прорывы у АЭС', desc: 'Бои MGF с RIF, жёсткий режим КПП и прорыв заражённых у АЭС.' },
+            { id: 'e29', from: 'las_protocol', to: 'pmc_mgf_branch', type: 'hostile', label: 'потери ВС Менро при подрыве АЭС', desc: 'Операция «ЛаС» накрыла и части MGF в периметре АЭС.' },
+            { id: 'e34', from: 'pmc_mgf_branch', to: 'brem', type: 'ally', label: 'офицер разведки ВС Менро («Эхо-4»)', desc: 'Капитан Виктор Брем служил в регулярной разведке MGF на блокпосту «Эхо-4».' },
+            { id: 'e30', from: 'pmc_tfb_art_branch', to: 'npp_menro', type: 'secret', label: 'рапорты АЭС, Реактор 4 и отчёт А88', desc: 'Task Force Berserk и А.Р.Т. фиксировали разгерметизацию Реактора 4, сбой модуля 6С и отчёт А88.' },
+            { id: 'e31', from: 'pmc_tfb_art_branch', to: 'captain_mikhail', type: 'secret', label: 'выводы Кампоса о гибриде Капитана', desc: 'Рапорт капрала Кампоса о гибриде «Капитане» и радиационных мутациях.' },
+            { id: 'e32', from: 'pmc_tfb_art_branch', to: 'witnesses_misc', type: 'ally', label: 'дефицит снабжения и дневники/рапорты', desc: 'Сводки о нехватке оружия (рапорт Рамиресу), дневники и отчёты А88/R1F.' },
+            { id: 'e33', from: 'las_protocol', to: 'pmc_tfb_art_branch', type: 'hostile', label: 'пересечение с зачисткой и H-0', desc: 'Санация зоны АЭС и Протокол H-0 по линии ЧВК «ЛаС».' },
+            { id: 'e35', from: 'pmc_atlantis_branch', to: 'doloroff', type: 'ally', label: 'вербовка в Ocean-1 (Контракт Класса-С)', desc: 'ЧВК «Atlantis» похитила Долороффа, завербовала под №231 и выдала каркас «Молоха».' },
+            { id: 'e36', from: 'pmc_atlantis_branch', to: 'brem', type: 'hostile', label: 'рейд на «Эхо-4» и захват кодов ЦК', desc: 'Похищение капитана MGF Виктора Брема ради кодов спутников и конвоев ЦК.' },
+            { id: 'e37', from: 'pmc_atlantis_branch', to: 'spider', type: 'ally', label: 'сделка на крыше по координатам АЭС', desc: 'Переговоры на крыше с выжившим «Спайдером».' },
+            { id: 'e38', from: 'las_protocol', to: 'pmc_atlantis_branch', type: 'hostile', label: 'ликвидация 300+ наёмников Atlantis', desc: 'ЧВК «ЛаС» уничтожила более 300 бойцов ЧВК «Atlantis» на АЭС.' },
+            { id: 'e39', from: 'pmc_shf_branch', to: 'harrington', type: 'secret', label: 'вербовка в «Орион» → нейро-блок памяти', desc: 'ЧВК «S.H.F.» завербовала Харрингтона, использовала его разработки и стёрла ему память.' },
+            { id: 'e40', from: 'pmc_shf_branch', to: 'fischer', type: 'ally', label: 'контракт «Ориона» и ссылка в Сектор-14', desc: 'Эвакуация и списание Карлоса Фишера в Сектор-14.' },
+            { id: 'e41', from: 'pmc_shf_branch', to: 'npp_menro', type: 'secret', label: 'диверсия АА-50 и схрон в подсобках АЭС', desc: 'Распыление АА-50 в вентиляцию АЭС и снаряжение S.H.F. на складе.' },
+            { id: 'e42', from: 'las_protocol', to: 'pmc_shf_branch', type: 'hostile', label: 'ликвидация 100+ оперативников S.H.F.', desc: 'ЧВК «ЛаС» уничтожила свыше 100 оперативников ЧВК «S.H.F.» на АЭС.' }
+        ];
+
+        const STORAGE_KEY = 'aa50_lore_board_state_v5';
+        const boardState = {
+            nodes: JSON.parse(JSON.stringify(DEFAULT_NODES)),
+            edges: JSON.parse(JSON.stringify(DEFAULT_EDGES)),
+            scale: 0.62,
+            panX: 30,
+            panY: 40,
+            activeFaction: 'all',
+            edgeFilter: 'all',
+            searchQuery: '',
+            selectedNodeId: null,
+            selectedEdgeId: null
+        };
+
+        const boardModal = document.getElementById('boardModal');
+        const boardViewport = document.getElementById('board-viewport');
+        const boardWorld = document.getElementById('board-world');
+        const edgesGroup = document.getElementById('edges-group');
+        const nodesContainer = document.getElementById('nodes-container');
+        const zoomLevelEl = document.getElementById('zoom-level');
+        const toastMsgEl = document.getElementById('toast-msg');
+        let toastTimer = null;
+
+        function showBoardToast(msg) {
+            if (!toastMsgEl) return;
+            toastMsgEl.textContent = msg;
+            toastMsgEl.classList.add('visible');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastMsgEl.classList.remove('visible'), 2600);
+        }
+
+        function saveBoardState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    nodes: boardState.nodes,
+                    edges: boardState.edges,
+                    scale: boardState.scale,
+                    panX: boardState.panX,
+                    panY: boardState.panY
+                }));
+            } catch (e) {}
+        }
+
+        function loadBoardState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.nodes) && parsed.nodes.length >= DEFAULT_NODES.length) boardState.nodes = parsed.nodes;
+                if (Array.isArray(parsed.edges) && parsed.edges.length >= DEFAULT_EDGES.length) boardState.edges = parsed.edges;
+                if (typeof parsed.scale === 'number') boardState.scale = parsed.scale;
+                if (typeof parsed.panX === 'number') boardState.panX = parsed.panX;
+                if (typeof parsed.panY === 'number') boardState.panY = parsed.panY;
+            } catch (e) {}
+        }
+
+        function applyBoardTransform() {
+            boardWorld.style.transform = `translate(${boardState.panX}px, ${boardState.panY}px) scale(${boardState.scale})`;
+            if (zoomLevelEl) zoomLevelEl.textContent = `${Math.round(boardState.scale * 100)}%`;
+        }
+
+        function boardNodeMatches(node) {
+            if (boardState.activeFaction !== 'all' && node.faction !== boardState.activeFaction) return false;
+            const q = boardState.searchQuery.trim().toLowerCase();
+            if (!q) return true;
+            const hay = [
+                node.title, node.code, node.summary, node.officialStatus, node.actualStatus,
+                ...(node.tags || []), ...(node.details || [])
+            ].join(' ').toLowerCase();
+            return hay.includes(q);
+        }
+
+        function getBoardCardCenter(nodeId) {
+            const node = boardState.nodes.find(n => n.id === nodeId);
+            if (!node) return { x: 0, y: 0 };
+            const el = document.getElementById(`card-${nodeId}`);
+            const w = el && el.offsetWidth ? el.offsetWidth : 272;
+            const h = el && el.offsetHeight ? el.offsetHeight : 195;
+            return { x: node.x + w / 2, y: node.y + h / 2 };
+        }
+
+        function renderBoardNodes() {
+            nodesContainer.innerHTML = '';
+            const connectedIds = new Set();
+            if (boardState.selectedNodeId) {
+                connectedIds.add(boardState.selectedNodeId);
+                boardState.edges.forEach(e => {
+                    if (e.from === boardState.selectedNodeId) connectedIds.add(e.to);
+                    if (e.to === boardState.selectedNodeId) connectedIds.add(e.from);
+                });
+            }
+
+            boardState.nodes.forEach(node => {
+                const f = FACTIONS[node.faction] || FACTIONS.menro;
+                const card = document.createElement('div');
+                card.id = `card-${node.id}`;
+                card.className = 'lore-card';
+                card.style.left = `${node.x}px`;
+                card.style.top = `${node.y}px`;
+                card.style.borderTop = `4px solid ${f.accentColor}`;
+
+                const matches = boardNodeMatches(node);
+                const isSelected = boardState.selectedNodeId === node.id;
+                const isConnected = connectedIds.has(node.id);
+
+                if (isSelected) card.classList.add('selected');
+                else if (boardState.selectedNodeId && !isConnected) card.classList.add('dimmed');
+                else if (!matches) card.classList.add('dimmed');
+                else if (boardState.selectedNodeId && isConnected) card.classList.add('highlighted');
+
+                const tagsHtml = (node.tags || []).slice(0, 3).map(t =>
+                    `<span class="board-font-mono" style="font-size:9.5px; padding:2px 6px; border-radius:5px; background:rgba(255,255,255,0.06); color:#d1d5db; border:1px solid rgba(255,255,255,0.1);">${t}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div class="pin-head" style="background: radial-gradient(circle at 35% 35%, #fff 0%, ${f.pinColor} 55%, #000 100%);"></div>
+                    <div style="margin-bottom:6px;">
+                        <span class="board-font-mono" style="display:inline-block; font-size:9.5px; text-transform:uppercase; padding:2px 7px; border-radius:5px; ${f.badgeStyle}">${f.name}</span>
+                    </div>
+                    <h3 style="font-size:13.5px; font-weight:700; color:#fff; line-height:1.3; margin-bottom:2px;">${node.title}</h3>
+                    <div class="board-font-mono" style="font-size:10px; color:rgba(252,211,77,0.85); margin-bottom:8px;">${node.code}</div>
+                    <p style="font-size:11.5px; color:#d1d5db; line-height:1.45; margin-bottom:10px;">${node.summary}</p>
+                    <div style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 8px; margin-bottom:8px;">
+                        <div class="board-font-mono" style="font-size:9px; text-transform:uppercase; color:#9ca3af;">Статус:</div>
+                        <div style="font-size:10.5px; color:#fde68a; line-height:1.35;">${node.actualStatus}</div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:4px;">${tagsHtml}</div>
+                `;
+
+                attachBoardCardEvents(card, node);
+                nodesContainer.appendChild(card);
+            });
+        }
+
+        function renderBoardEdges() {
+            edgesGroup.innerHTML = '';
+            boardState.edges.forEach((edge, idx) => {
+                if (boardState.edgeFilter !== 'all' && edge.type !== boardState.edgeFilter) return;
+                const fromNode = boardState.nodes.find(n => n.id === edge.from);
+                const toNode = boardState.nodes.find(n => n.id === edge.to);
+                if (!fromNode || !toNode) return;
+
+                const p1 = getBoardCardCenter(edge.from);
+                const p2 = getBoardCardCenter(edge.to);
+                const dx = p2.x - p1.x;
+                const dy = p2.y - p1.y;
+                const dist = Math.hypot(dx, dy) || 1;
+                const nx = -dy / dist;
+                const ny = dx / dist;
+                const curveOffset = ((idx % 3) - 1) * 28 + 18;
+                const cx = (p1.x + p2.x) / 2 + nx * curveOffset;
+                const cy = (p1.y + p2.y) / 2 + ny * curveOffset;
+                const pathD = `M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`;
+
+                let strokeColor = '#ef4444';
+                let dashArray = '';
+                let markerEnd = 'url(#arrow-hostile)';
+                if (edge.type === 'ally') {
+                    strokeColor = '#38bdf8';
+                    markerEnd = 'url(#arrow-ally)';
+                } else if (edge.type === 'secret') {
+                    strokeColor = '#facc15';
+                    dashArray = '8 6';
+                    markerEnd = 'url(#arrow-secret)';
+                }
+
+                const isNodeHighlighted = boardState.selectedNodeId && (edge.from === boardState.selectedNodeId || edge.to === boardState.selectedNodeId);
+                const isEdgeSelected = boardState.selectedEdgeId === edge.id;
+                const dimmed = (boardState.selectedNodeId && !isNodeHighlighted) || (!boardNodeMatches(fromNode) && !boardNodeMatches(toNode));
+
+                const opacity = isEdgeSelected || isNodeHighlighted ? '1' : (dimmed ? '0.14' : '0.72');
+                const strokeWidth = isEdgeSelected || isNodeHighlighted ? '3.2' : '2';
+
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+                const hitPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                hitPath.setAttribute('d', pathD);
+                hitPath.setAttribute('fill', 'none');
+                hitPath.setAttribute('stroke', 'transparent');
+                hitPath.setAttribute('stroke-width', '16');
+                hitPath.setAttribute('class', 'edge-hit');
+                hitPath.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    openBoardEdgeDossier(edge);
+                });
+
+                const visPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                visPath.setAttribute('d', pathD);
+                visPath.setAttribute('fill', 'none');
+                visPath.setAttribute('stroke', strokeColor);
+                visPath.setAttribute('stroke-width', strokeWidth);
+                visPath.setAttribute('stroke-opacity', opacity);
+                if (dashArray) visPath.setAttribute('stroke-dasharray', dashArray);
+                visPath.setAttribute('marker-end', markerEnd);
+                visPath.setAttribute('class', 'edge-path');
+
+                g.appendChild(visPath);
+                g.appendChild(hitPath);
+
+                const midX = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
+                const midY = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+                const textLen = Math.max(76, edge.label.length * 6.3 + 16);
+
+                const labelGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                labelGroup.setAttribute('transform', `translate(${midX}, ${midY})`);
+                labelGroup.setAttribute('opacity', opacity);
+                labelGroup.setAttribute('class', 'edge-label-bg');
+                labelGroup.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    openBoardEdgeDossier(edge);
+                });
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', -textLen / 2);
+                rect.setAttribute('y', -11);
+                rect.setAttribute('width', textLen);
+                rect.setAttribute('height', 22);
+                rect.setAttribute('rx', 6);
+                rect.setAttribute('fill', '#11141a');
+                rect.setAttribute('stroke', strokeColor);
+                rect.setAttribute('stroke-width', isEdgeSelected ? '1.8' : '1');
+                rect.setAttribute('stroke-opacity', '0.65');
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', 0);
+                text.setAttribute('y', 3.5);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', '#f3f4f6');
+                text.setAttribute('font-size', '10.5');
+                text.setAttribute('font-family', 'Inter, sans-serif');
+                text.textContent = edge.label;
+
+                labelGroup.appendChild(rect);
+                labelGroup.appendChild(text);
+                g.appendChild(labelGroup);
+
+                edgesGroup.appendChild(g);
+            });
+        }
+
+        function renderBoardAll() {
+            renderBoardNodes();
+            renderBoardEdges();
+        }
+
+        function attachBoardCardEvents(cardEl, node) {
+            let isDragging = false;
+            let moved = false;
+            let startX = 0;
+            let startY = 0;
+            let origX = 0;
+            let origY = 0;
+
+            const onPointerDown = (e) => {
+                if (e.button !== undefined && e.button !== 0) return;
+                e.stopPropagation();
+                isDragging = true;
+                moved = false;
+                const pt = e.touches ? e.touches[0] : e;
+                startX = pt.clientX;
+                startY = pt.clientY;
+                origX = node.x;
+                origY = node.y;
+                cardEl.classList.add('dragging');
+
+                window.addEventListener('mousemove', onPointerMove);
+                window.addEventListener('mouseup', onPointerUp);
+                window.addEventListener('touchmove', onPointerMove, { passive: false });
+                window.addEventListener('touchend', onPointerUp);
+            };
+
+            const onPointerMove = (e) => {
+                if (!isDragging) return;
+                if (e.cancelable) e.preventDefault();
+                const pt = e.touches ? e.touches[0] : e;
+                const dx = (pt.clientX - startX) / boardState.scale;
+                const dy = (pt.clientY - startY) / boardState.scale;
+                if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+
+                node.x = Math.max(20, Math.min(3100, Math.round(origX + dx)));
+                node.y = Math.max(20, Math.min(2050, Math.round(origY + dy)));
+                cardEl.style.left = `${node.x}px`;
+                cardEl.style.top = `${node.y}px`;
+                renderBoardEdges();
+            };
+
+            const onPointerUp = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                cardEl.classList.remove('dragging');
+                window.removeEventListener('mousemove', onPointerMove);
+                window.removeEventListener('mouseup', onPointerUp);
+                window.removeEventListener('touchmove', onPointerMove);
+                window.removeEventListener('touchend', onPointerUp);
+
+                if (moved) saveBoardState();
+                else openBoardNodeDossier(node);
+            };
+
+            cardEl.addEventListener('mousedown', onPointerDown);
+            cardEl.addEventListener('touchstart', onPointerDown, { passive: true });
+        }
+
+        let isBoardPanning = false;
+        let boardPanStartX = 0;
+        let boardPanStartY = 0;
+        let boardPanMoved = false;
+
+        boardViewport.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            isBoardPanning = true;
+            boardPanMoved = false;
+            boardPanStartX = e.clientX - boardState.panX;
+            boardPanStartY = e.clientY - boardState.panY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isBoardPanning) return;
+            boardPanMoved = true;
+            boardState.panX = e.clientX - boardPanStartX;
+            boardState.panY = e.clientY - boardPanStartY;
+            applyBoardTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isBoardPanning) {
+                isBoardPanning = false;
+                if (!boardPanMoved) {
+                    boardState.selectedNodeId = null;
+                    boardState.selectedEdgeId = null;
+                    renderBoardAll();
+                } else {
+                    saveBoardState();
+                }
+            }
+        });
+
+        boardViewport.addEventListener('wheel', (e) => {
+            if (!boardModal.classList.contains('open')) return;
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.09 : 0.91;
+            const newScale = Math.min(1.55, Math.max(0.28, boardState.scale * factor));
+            const rect = boardViewport.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+
+            boardState.panX = mx - (mx - boardState.panX) * (newScale / boardState.scale);
+            boardState.panY = my - (my - boardState.panY) * (newScale / boardState.scale);
+            boardState.scale = newScale;
+            applyBoardTransform();
+            saveBoardState();
+        }, { passive: false });
+
+        document.getElementById('zoom-in').addEventListener('click', () => {
+            boardState.scale = Math.min(1.55, boardState.scale + 0.1);
+            applyBoardTransform();
+            saveBoardState();
+        });
+
+        document.getElementById('zoom-out').addEventListener('click', () => {
+            boardState.scale = Math.max(0.28, boardState.scale - 0.1);
+            applyBoardTransform();
+            saveBoardState();
+        });
+
+        document.getElementById('zoom-fit').addEventListener('click', () => {
+            const vw = boardViewport.clientWidth || window.innerWidth;
+            boardState.scale = Math.max(0.32, Math.min(0.68, vw / 2950));
+            boardState.panX = 20;
+            boardState.panY = 40;
+            applyBoardTransform();
+            saveBoardState();
+        });
+
+        const dossierPanel = document.getElementById('dossier-panel');
+        const dossierBadge = document.getElementById('dossier-badge');
+        const dossierTitle = document.getElementById('dossier-title');
+        const dossierSubtitle = document.getElementById('dossier-subtitle');
+        const dossierBody = document.getElementById('dossier-body');
+
+        function openBoardNodeDossier(node) {
+            boardState.selectedNodeId = node.id;
+            boardState.selectedEdgeId = null;
+            renderBoardAll();
+
+            const f = FACTIONS[node.faction] || FACTIONS.menro;
+            dossierBadge.style.cssText = `display:inline-block; font-size:10px; text-transform:uppercase; padding:2px 8px; border-radius:5px; margin-bottom:6px; ${f.badgeStyle}`;
+            dossierBadge.textContent = f.name;
+            dossierTitle.textContent = node.title;
+            dossierSubtitle.textContent = node.code;
+
+            const relatedEdges = boardState.edges.filter(e => e.from === node.id || e.to === node.id);
+            const edgesHtml = relatedEdges.map(edge => {
+                const isOutgoing = edge.from === node.id;
+                const otherId = isOutgoing ? edge.to : edge.from;
+                const otherNode = boardState.nodes.find(n => n.id === otherId);
+                const otherTitle = otherNode ? otherNode.title : otherId;
+                const dotColor = edge.type === 'hostile' ? '#ef4444' : (edge.type === 'ally' ? '#38bdf8' : '#facc15');
+                const dirText = isOutgoing ? `→ ${otherTitle}` : `← от: ${otherTitle}`;
+
+                return `
+                    <div data-jump-node="${otherId}" style="cursor:pointer; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:10px;">
+                        <div style="display:flex; align-items:center; gap:7px; margin-bottom:4px;">
+                            <span style="width:8px; height:8px; border-radius:50%; background:${dotColor}; flex-shrink:0;"></span>
+                            <span style="font-size:12px; font-weight:600; color:#fff;">${dirText}</span>
+                        </div>
+                        <div class="board-font-mono" style="font-size:11px; color:#fcd34d; margin-bottom:4px;">${edge.label}</div>
+                        <p style="font-size:11.5px; color:#9ca3af; line-height:1.45;">${edge.desc || ''}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const detailsHtml = (node.details || []).map(p =>
+                `<p style="font-size:12px; color:#d1d5db; line-height:1.5; background:rgba(0,0,0,0.3); border-left:2px solid rgba(245,158,11,0.55); padding:6px 10px; border-radius:0 6px 6px 0;">${p}</p>`
+            ).join('');
+
+            const tagsHtml = (node.tags || []).map(t =>
+                `<span class="board-font-mono" style="font-size:10.5px; padding:2px 7px; border-radius:6px; background:rgba(255,255,255,0.05); color:#e5e7eb; border:1px solid rgba(255,255,255,0.1);">${t}</span>`
+            ).join('');
+
+            dossierBody.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:10px;">
+                        <div class="board-font-mono" style="font-size:10px; text-transform:uppercase; color:#9ca3af; margin-bottom:4px;">Официальная версия / Сводка</div>
+                        <div style="font-size:12px; color:#e5e7eb; line-height:1.45;">${node.officialStatus}</div>
+                    </div>
+                    <div style="background:rgba(120,53,15,0.22); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:10px;">
+                        <div class="board-font-mono" style="font-size:10px; text-transform:uppercase; color:#fcd34d; margin-bottom:4px;">Реальность / Оперативные данные</div>
+                        <div style="font-size:12px; color:#fef3c7; line-height:1.45;">${node.actualStatus}</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="board-font-mono" style="font-size:10px; text-transform:uppercase; color:#9ca3af; margin-bottom:6px;">Ключевые маркеры и коды</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:5px;">${tagsHtml}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                    <div class="board-font-mono" style="font-size:10px; text-transform:uppercase; color:#9ca3af;">Материалы досье</div>
+                    ${detailsHtml}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                    <div class="board-font-mono" style="font-size:10px; text-transform:uppercase; color:#9ca3af;">Нити связей (${relatedEdges.length})</div>
+                    ${edgesHtml || '<div style="font-size:12px; color:#6b7280;">Связи пока не добавлены.</div>'}
+                </div>
+            `;
+
+            dossierBody.querySelectorAll('[data-jump-node]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const targetId = el.getAttribute('data-jump-node');
+                    const targetNode = boardState.nodes.find(n => n.id === targetId);
+                    if (targetNode) {
+                        const vw = boardViewport.clientWidth || window.innerWidth;
+                        const vh = boardViewport.clientHeight || window.innerHeight;
+                        boardState.panX = (vw - 380) / 2 - (targetNode.x + 136) * boardState.scale;
+                        boardState.panY = vh / 2 - (targetNode.y + 110) * boardState.scale;
+                        applyBoardTransform();
+                        openBoardNodeDossier(targetNode);
+                    }
+                });
+            });
+
+            dossierPanel.classList.add('open');
+        }
+
+        function openBoardEdgeDossier(edge) {
+            boardState.selectedEdgeId = edge.id;
+            boardState.selectedNodeId = null;
+            renderBoardAll();
+
+            const fromNode = boardState.nodes.find(n => n.id === edge.from);
+            const toNode = boardState.nodes.find(n => n.id === edge.to);
+            const typeLabel = edge.type === 'hostile'
+                ? 'КРАСНАЯ НИТЬ // ВРАЖДА / ОХОТА'
+                : (edge.type === 'ally' ? 'СИНЯЯ НИТЬ // СОЮЗ / СПАСЕНИЕ' : 'ЖЁЛТАЯ НИТЬ // ТАЙНА / ТЕХНОЛОГИЯ');
+
+            dossierBadge.style.cssText = 'display:inline-block; font-size:10px; text-transform:uppercase; padding:2px 8px; border-radius:5px; margin-bottom:6px; background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.25);';
+            dossierBadge.textContent = typeLabel;
+            dossierTitle.textContent = edge.label;
+            dossierSubtitle.textContent = `${fromNode ? fromNode.title : edge.from} → ${toNode ? toNode.title : edge.to}`;
+
+            dossierBody.innerHTML = `
+                <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:12px;">
+                    <div class="board-font-mono" style="font-size:10px; text-transform:uppercase; color:#9ca3af; margin-bottom:5px;">Суть связи</div>
+                    <p style="font-size:12px; color:#e5e7eb; line-height:1.5;">${edge.desc || 'Описание отсутствует.'}</p>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <button id="edge-goto-from" class="board-btn" style="text-align:left; padding:10px;">
+                        <div class="board-font-mono" style="font-size:10px; color:#9ca3af;">Источник связи:</div>
+                        <div style="font-size:12px; font-weight:700; color:#fff; margin-top:2px;">${fromNode ? fromNode.title : edge.from} →</div>
+                    </button>
+                    <button id="edge-goto-to" class="board-btn" style="text-align:left; padding:10px;">
+                        <div class="board-font-mono" style="font-size:10px; color:#9ca3af;">Адресат / Цель связи:</div>
+                        <div style="font-size:12px; font-weight:700; color:#fff; margin-top:2px;">${toNode ? toNode.title : edge.to} →</div>
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('edge-goto-from')?.addEventListener('click', () => {
+                if (fromNode) openBoardNodeDossier(fromNode);
+            });
+            document.getElementById('edge-goto-to')?.addEventListener('click', () => {
+                if (toNode) openBoardNodeDossier(toNode);
+            });
+
+            dossierPanel.classList.add('open');
+        }
+
+        document.getElementById('close-dossier').addEventListener('click', () => {
+            dossierPanel.classList.remove('open');
+            boardState.selectedNodeId = null;
+            boardState.selectedEdgeId = null;
+            renderBoardAll();
+        });
+
+        document.querySelectorAll('.faction-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.faction-chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                boardState.activeFaction = btn.dataset.faction;
+                renderBoardAll();
+            });
+        });
+
+        document.getElementById('board-edge-type-filter').addEventListener('change', (e) => {
+            boardState.edgeFilter = e.target.value;
+            renderBoardEdges();
+        });
+
+        document.getElementById('board-search-input').addEventListener('input', (e) => {
+            boardState.searchQuery = e.target.value;
+            renderBoardAll();
+        });
+
+        const modalAddNode = document.getElementById('modal-add-node');
+        const modalAddEdge = document.getElementById('modal-add-edge');
+
+        document.getElementById('btn-open-add-node').addEventListener('click', () => modalAddNode.classList.add('open'));
+        const closeBoardNodeModal = () => modalAddNode.classList.remove('open');
+        document.getElementById('close-modal-node').addEventListener('click', closeBoardNodeModal);
+        document.getElementById('cancel-modal-node').addEventListener('click', closeBoardNodeModal);
+
+        document.getElementById('confirm-add-node').addEventListener('click', () => {
+            const title = document.getElementById('new-node-title').value.trim();
+            if (!title) {
+                showBoardToast('Укажите имя или название карточки');
+                return;
+            }
+            const faction = document.getElementById('new-node-faction').value;
+            const code = document.getElementById('new-node-code').value.trim() || 'НОВАЯ УЛИКА';
+            const summary = document.getElementById('new-node-summary').value.trim() || 'Добавлено исследователем на доску.';
+            const status = document.getElementById('new-node-status').value.trim() || 'Требует проверки';
+            const details = document.getElementById('new-node-details').value.trim();
+
+            const vw = boardViewport.clientWidth || window.innerWidth;
+            const vh = boardViewport.clientHeight || window.innerHeight;
+            const centerX = Math.max(80, Math.round((-boardState.panX + vw * 0.4) / boardState.scale));
+            const centerY = Math.max(120, Math.round((-boardState.panY + vh * 0.4) / boardState.scale));
+
+            boardState.nodes.push({
+                id: 'custom_' + Date.now(),
+                title, code, faction, x: centerX, y: centerY, summary,
+                officialStatus: status, actualStatus: status,
+                tags: ['Пользовательская карточка'],
+                details: details ? [details] : [summary]
+            });
+
+            saveBoardState();
+            renderBoardAll();
+            closeBoardNodeModal();
+            document.getElementById('new-node-title').value = '';
+            document.getElementById('new-node-code').value = '';
+            document.getElementById('new-node-summary').value = '';
+            document.getElementById('new-node-status').value = '';
+            document.getElementById('new-node-details').value = '';
+            showBoardToast(`Карточка «${title}» прикреплена к доске`);
+        });
+
+        document.getElementById('btn-open-add-edge').addEventListener('click', () => {
+            const fromSel = document.getElementById('new-edge-from');
+            const toSel = document.getElementById('new-edge-to');
+            fromSel.innerHTML = '';
+            toSel.innerHTML = '';
+            boardState.nodes.forEach(n => {
+                fromSel.innerHTML += `<option value="${n.id}">${n.title}</option>`;
+                toSel.innerHTML += `<option value="${n.id}">${n.title}</option>`;
+            });
+            if (boardState.nodes.length > 1) toSel.selectedIndex = 1;
+            modalAddEdge.classList.add('open');
+        });
+
+        const closeBoardEdgeModal = () => modalAddEdge.classList.remove('open');
+        document.getElementById('close-modal-edge').addEventListener('click', closeBoardEdgeModal);
+        document.getElementById('cancel-modal-edge').addEventListener('click', closeBoardEdgeModal);
+
+        document.getElementById('confirm-add-edge').addEventListener('click', () => {
+            const from = document.getElementById('new-edge-from').value;
+            const to = document.getElementById('new-edge-to').value;
+            const type = document.getElementById('new-edge-type').value;
+            const label = document.getElementById('new-edge-label').value.trim();
+            const desc = document.getElementById('new-edge-desc').value.trim();
+
+            if (from === to) {
+                showBoardToast('Выберите два разных узла для связи');
+                return;
+            }
+            if (!label) {
+                showBoardToast('Введите короткую подпись для нити');
+                return;
+            }
+
+            boardState.edges.push({ id: 'edge_' + Date.now(), from, to, type, label, desc: desc || label });
+            saveBoardState();
+            renderBoardEdges();
+            closeBoardEdgeModal();
+            document.getElementById('new-edge-label').value = '';
+            document.getElementById('new-edge-desc').value = '';
+            showBoardToast('Новая нить связи добавлена');
+        });
+
+        document.getElementById('btn-reset-layout').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            boardState.nodes = JSON.parse(JSON.stringify(DEFAULT_NODES));
+            boardState.edges = JSON.parse(JSON.stringify(DEFAULT_EDGES));
+            boardState.scale = 0.62;
+            boardState.panX = 30;
+            boardState.panY = 40;
+            boardState.selectedNodeId = null;
+            boardState.selectedEdgeId = null;
+            dossierPanel.classList.remove('open');
+            applyBoardTransform();
+            renderBoardAll();
+            showBoardToast('Раскладка доски сброшена к исходной');
+        });
+
+        function openBoardModal(triggerEl) {
+            playTone(820, 'triangle', 0.12, 0.05);
+            if (triggerEl && triggerEl.closest) {
+                const card = triggerEl.closest('.dossier-card');
+                if (card) markCardAsViewed(card.querySelector('.card-title').innerText.trim());
+            }
+            boardModal.classList.add('open');
+            requestAnimationFrame(() => {
+                applyBoardTransform();
+                renderBoardAll();
+            });
+        }
+
+        function closeBoardModal() {
+            boardModal.classList.remove('open');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePdfModal();
+                closeKedrLock();
+                closeBoardModal();
+            }
+        });
+
+        loadBoardState();
+        applyBoardTransform();
+        renderBoardAll();
     </script>
 
 </body>
